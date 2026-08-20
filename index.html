@@ -187,10 +187,11 @@ table.master tr:nth-child(even){background:#fafbfc;}
   <a href="#concepto">Concepto</a>
   <a href="#baseclave">Base clave</a>
   <a href="#tips">Tips</a>
+  <a href="#nomenclatura">Nomenclatura IUPAC</a>
   <a href="#basicos">Básicos</a>
   <a href="#intermedios">Intermedios</a>
   <a href="#avanzados">Avanzados</a>
-  <a href="#supermolecula">Súper-molécula</a>
+  <a href="#supermolecula">Súper-moléculas</a>
   <a href="#cheatsheet">Cheatsheet</a>
 </div>
 
@@ -323,8 +324,58 @@ table.master tr:nth-child(even){background:#fafbfc;}
 </div>
 <div class="warn-orange">⚠️ Error común de examen: confundir imina (C=N) con nitrilo (C≡N) — cuenta los enlaces entre C y N.</div>
 
+<!-- ═══════════════ NOMENCLATURA IUPAC ═══════════════ -->
+<h2 id="nomenclatura">4. Cómo construir el nombre IUPAC</h2>
+<div class="read-first">
+  <strong>El profesor exige el nombre IUPAC, no solo identificar el grupo.</strong> Esta sección enseña el método paso a paso. Más abajo, cada problema y súper-molécula tiene un toggle "Ver nombre IUPAC" — practica construyendo el nombre TÚ MISMO antes de abrirlo.
+</div>
+
+<div class="concept-box">
+  <h3>Paso 1 — Encuentra el grupo funcional principal</h3>
+  <p>Cuando una molécula tiene varios grupos funcionales, <strong>solo uno se nombra como sufijo</strong> (el de mayor prioridad); todos los demás se nombran como prefijos. El orden de prioridad (resumen para 12vo grado, de mayor a menor):</p>
+  <div class="rule-box" style="font-size:0.85rem;">
+    Ácido carboxílico &gt; Anhídrido &gt; Éster &gt; Haluro de acilo &gt; Amida &gt; Nitrilo &gt; Aldehído &gt; Cetona &gt; Alcohol &gt; Amina &gt; (alqueno/alquino/éter/haloalcano/tiol — siempre como prefijo, nunca como sufijo principal)
+  </div>
+  <div class="analogy">🔑 <strong>Analogía:</strong> es como elegir apellido en una familia con muchos títulos — el grupo de mayor "rango" se convierte en el sufijo del nombre; el resto son solo adjetivos (prefijos) delante del nombre.</div>
+</div>
+
+<div class="concept-box">
+  <h3>Paso 2 — Encuentra la cadena principal</h3>
+  <p>La cadena principal es la más larga que <strong>contiene el grupo funcional principal</strong> (no necesariamente la cadena más larga de toda la molécula si esa cadena no pasa por el grupo principal).</p>
+  <div class="rule-box" style="font-size:0.85rem;">Cuenta los carbonos de esa cadena → ese número define el prefijo (met-1, et-2, prop-3, but-4, pent-5, hex-6...).</div>
+</div>
+
+<div class="concept-box">
+  <h3>Paso 3 — Numera la cadena</h3>
+  <p>Numera desde el extremo que le dé el <strong>localizador más bajo al grupo principal</strong>. Si hay empate, el localizador más bajo se le da al primer punto de diferencia entre sustituyentes.</p>
+  <div class="rule-box" style="font-size:0.85rem;">Ejemplo: en un ácido carboxílico, el carbono del -COOH siempre es el carbono 1 (no se numera al revés).</div>
+</div>
+
+<div class="concept-box">
+  <h3>Paso 4 — Nombra los sustituyentes (prefijos)</h3>
+  <p>Todo lo que no sea el grupo principal se nombra como prefijo, con su localizador (número de carbono) delante:</p>
+  <div class="rule-box" style="font-size:0.85rem;">
+    -OH → hydroxy- · -Cl/-Br/-F/-I → chloro-/bromo-/fluoro-/iodo- · -NH2 → amino- · C=O (cetona como sustituyente) → oxo- · -O-R → alcoxy- (ej. methoxy-) · -SH → sulfanyl-
+  </div>
+  <p>Los prefijos van en <strong>orden alfabético</strong> (no en el orden en que aparecen en la cadena), cada uno con su localizador. Ejemplo: <em>3-chloro-2-hydroxy...</em> (chloro antes que hydroxy, alfabéticamente).</p>
+</div>
+
+<div class="concept-box">
+  <h3>Paso 5 — Ensambla el nombre completo</h3>
+  <div class="rule-box" style="font-size:0.85rem;">
+    [localizadores + prefijos en orden alfabético] + [nombre de cadena principal] + [sufijo del grupo principal]
+  </div>
+  <p>Ejemplo completo: <strong>3-chloro-2-hydroxypropanoic acid</strong> → cadena de 3 carbonos (propan-), grupo principal ácido (-oic acid), sustituyentes cloro en C3 e hidroxi en C2, en orden alfabético.</p>
+</div>
+
+<div class="extra-content mode-hide" data-min-mode="corto">
+  <strong>[Contenido adicional]</strong> Cuando el grupo funcional principal está fuera de la cadena principal (ej. un éster donde el ácido y el alcohol son cadenas distintas), el nombre se separa en dos palabras: [nombre del alcohol como sustituyente "-yl"] + [nombre del ácido con sufijo "-oate"]. Ejemplo: <em>methyl ethanoate</em> = "methyl" (viene del alcohol metanol) + "ethanoate" (viene del ácido etanoico).
+</div>
+
+<div class="warn-orange">⚠️ Error común: nombrar los sustituyentes en el orden en que aparecen en la cadena en vez de orden alfabético — el profesor SIEMPRE revisa esto.</div>
+
 <!-- ═══════════════ NIVEL BÁSICO ═══════════════ -->
-<h2 id="basicos">4. Práctica progresiva — Nivel básico ⭐ (1 grupo funcional)</h2>
+<h2 id="basicos">5. Práctica progresiva — Nivel básico ⭐ (1 grupo funcional)</h2>
 <p style="font-size:0.9rem">Objetivo: identifica el único grupo funcional presente en cada molécula pequeña.</p>
 
 
@@ -888,7 +939,7 @@ table.master tr:nth-child(even){background:#fafbfc;}
   
 </div>
 
-<h2 id="intermedios">5. Práctica progresiva — Nivel intermedio ⭐⭐ (3-4 grupos funcionales)</h2>
+<h2 id="intermedios">6. Práctica progresiva — Nivel intermedio ⭐⭐ (3-4 grupos funcionales)</h2>
 <p style="font-size:0.9rem">Objetivo: identifica TODOS los grupos funcionales combinados en una misma molécula. Escanea la cadena de un extremo al otro.</p>
 
 
@@ -1116,7 +1167,7 @@ table.master tr:nth-child(even){background:#fafbfc;}
   
 </div>
 
-<h2 id="avanzados">6. Práctica progresiva — Nivel avanzado ⭐⭐⭐ (5-7 grupos funcionales)</h2>
+<h2 id="avanzados">7. Práctica progresiva — Nivel avanzado ⭐⭐⭐ (5-7 grupos funcionales)</h2>
 <p style="font-size:0.9rem">Objetivo: moléculas densas, similares en escala a lo que tu profesor puede pedir en el taller.</p>
 
 
@@ -1125,13 +1176,14 @@ table.master tr:nth-child(even){background:#fafbfc;}
     <span class="problem-num">Problema P29 &nbsp; <span class="diff-stars">⭐⭐⭐</span></span>
     <span class="target-badge">🎯 Probable examen</span>
   </div>
-  <div class="compound-name">methyl-less advanced ester (nitrile-ketone-arene-ester-alcohol-haloalkane)</div>
+  <div class="compound-name">Compuesto A · Fórmula: C13H12ClNO4</div>
   <div class="statement">Identifica <strong>todos</strong> los grupos funcionales presentes en esta molécula.</div>
   <div class="mol-svg-box"><div class="molbox" data-smiles="N#CCC(=O)c1ccc(cc1)C(=O)OCC(O)CCl" data-id="mol_p29"></div></div>
   <div class="toggle-row">
     <button class="toggle-btn explain" onclick="toggleContent('p29_exp', this)">🧠 Ver explicación ▸</button>
     <button class="toggle-btn solve" onclick="toggleContent('p29_sol', this)">⚙️ Ver solución paso a paso ▸</button>
     <button class="toggle-btn answer" onclick="toggleContent('p29_ans', this)">✅ Ver respuesta ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p29_iupac', this)">🏷️ Ver nombre IUPAC ▸</button>
   </div>
   <div class="toggle-content" id="p29_exp">
     <p><strong>¿Qué datos tengo?</strong> Molécula con 6 grupos funcionales distintos distribuidos en una cadena larga con anillo aromático central.</p>
@@ -1144,6 +1196,14 @@ table.master tr:nth-child(even){background:#fafbfc;}
   <div class="toggle-content" id="p29_ans">
     <div class="answer-box">✅ Respuesta final: Nitrile, Ketone, Arene, Ester, Alcohol, Haloalkane</div>
   </div>
+  <div class="toggle-content" id="p29_iupac">
+    <div class="rule-box" style="font-size:0.85rem;">
+      <strong>Grupo principal (mayor prioridad):</strong> éster → sufijo "-oate".<br>
+      <strong>Cadena del ácido:</strong> anillo aromático con C(=O)-O- en posición 1 y el grupo cianoacetilo en posición 4 → <em>4-(2-cyanoacetyl)benzoate</em>.<br>
+      <strong>Cadena del alcohol:</strong> 3 carbonos con Cl en C3 y OH en C2 → <em>3-chloro-2-hydroxypropyl</em> (orden alfabético: chloro antes que hydroxy).
+    </div>
+    <div class="answer-box">🏷️ Nombre IUPAC: <strong>3-chloro-2-hydroxypropyl 4-(2-cyanoacetyl)benzoate</strong></div>
+  </div>
   <div class="lesson-box">💡 Lo que aprendiste: En moléculas grandes, recorre la cadena de un extremo al otro SIN saltarte segmentos — cada carbono es candidato a tener su propio grupo.</div>
   <div class="error-box">⚠️ <strong>Error común:</strong> Saltarse el escaneo del anillo aromático por estar 'en medio' de la molécula.</div>
 </div>
@@ -1153,13 +1213,14 @@ table.master tr:nth-child(even){background:#fafbfc;}
     <span class="problem-num">Problema P30 &nbsp; <span class="diff-stars">⭐⭐⭐</span></span>
     
   </div>
-  <div class="compound-name">advanced amide-acid-arene-thiol-adjacent compound</div>
+  <div class="compound-name">Compuesto B · Fórmula: C10H11NO3S</div>
   <div class="statement">Identifica <strong>todos</strong> los grupos funcionales presentes en esta molécula.</div>
   <div class="mol-svg-box"><div class="molbox" data-smiles="OC(=O)CC(=O)Nc1ccc(cc1)SC" data-id="mol_p30"></div></div>
   <div class="toggle-row">
     <button class="toggle-btn explain" onclick="toggleContent('p30_exp', this)">🧠 Ver explicación ▸</button>
     <button class="toggle-btn solve" onclick="toggleContent('p30_sol', this)">⚙️ Ver solución paso a paso ▸</button>
     <button class="toggle-btn answer" onclick="toggleContent('p30_ans', this)">✅ Ver respuesta ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p30_iupac', this)">🏷️ Ver nombre IUPAC ▸</button>
   </div>
   <div class="toggle-content" id="p30_exp">
     <p><strong>¿Qué datos tengo?</strong> Molécula con ácido, cetona intermedia, amida hacia un anillo aromático con azufre.</p>
@@ -1172,12 +1233,20 @@ table.master tr:nth-child(even){background:#fafbfc;}
   <div class="toggle-content" id="p30_ans">
     <div class="answer-box">✅ Respuesta final: Carboxylic acid, Ketone, Amide, Arene, Thiol-like (thioether)</div>
   </div>
+  <div class="toggle-content" id="p30_iupac">
+    <div class="rule-box" style="font-size:0.85rem;">
+      <strong>Grupo principal (mayor prioridad):</strong> ácido carboxílico → sufijo "-oic acid".<br>
+      <strong>Cadena principal:</strong> 3 carbonos (HOOC-CH2-C(=O)-) → propanoic acid, con un oxo (cetona) en C3.<br>
+      <strong>Sustituyente en N:</strong> anillo aromático con -S-CH3 en posición 4 → "[4-(methylsulfanyl)phenyl]amino" pegado al C3 vía el nitrógeno de la amida.
+    </div>
+    <div class="answer-box">🏷️ Nombre IUPAC: <strong>3-oxo-3-{[4-(methylsulfanyl)phenyl]amino}propanoic acid</strong></div>
+  </div>
   <div class="lesson-box">💡 Lo que aprendiste: ¡Cuidado! S-CH3 (tioéter, sin H) es distinto de S-H (tiol). Verifica siempre si hay H libre sobre el heteroátomo.</div>
   <div class="error-box">⚠️ <strong>Error común:</strong> Etiquetar cualquier azufre como 'tiol' sin verificar si tiene H libre — este caso es en realidad un tioéter (grupo relacionado pero distinto).</div>
 </div>
 
 <!-- ═══════════════ SÚPER-MOLÉCULA FINAL ═══════════════ -->
-<h2 id="supermolecula">7. El ejercicio real del taller 🎯 — Súper-moléculas (10-12 grupos funcionales)</h2>
+<h2 id="supermolecula">8. El ejercicio real del taller 🎯 — Súper-moléculas (10-12 grupos funcionales)</h2>
 <div class="read-first" style="background:var(--amber-bg); border-color:var(--amber-border);">
   <strong>Esto es lo que tu profesor va a poner en el taller.</strong> Tres moléculas con 10+ grupos funcionales cada una — todas <strong>verificadas químicamente</strong> con detección de patrones (no aproximadas). Practica las tres antes del taller: cada una tiene una distribución distinta de grupos, así entrenas el método en vez de memorizar una sola estructura.
 </div>
@@ -1189,13 +1258,14 @@ table.master tr:nth-child(even){background:#fafbfc;}
     <span class="problem-num">SÚPER-MOLÉCULA &nbsp; <span class="diff-stars">⭐⭐⭐⭐</span></span>
     <span class="target-badge">🎯 Formato real de examen</span>
   </div>
-  <div class="compound-name">Compuesto complejo — 11 grupos funcionales (verificado con RDKit + SMARTS)</div>
+  <div class="compound-name">Compuesto C · Fórmula: C21H26ClN3O6S</div>
   <div class="statement">Identifica <strong>los 11 grupos funcionales</strong> presentes en esta molécula, en el orden en que aparecen a lo largo de la cadena principal.</div>
   <div class="mol-svg-box mol-xl"><div class="molbox" data-smiles="N#CCC(=O)c1ccc(cc1)C(=O)NC(CS)C(=O)OCC(O)COC(CCl)C=CCN" data-id="mol_super"></div></div>
   <div class="toggle-row">
     <button class="toggle-btn explain" onclick="toggleContent('super_exp', this)">🧠 Ver explicación ▸</button>
     <button class="toggle-btn solve" onclick="toggleContent('super_sol', this)">⚙️ Ver solución paso a paso ▸</button>
     <button class="toggle-btn answer" onclick="toggleContent('super_ans', this)">✅ Ver respuesta ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('super_iupac', this)">🏷️ Ver nombre IUPAC ▸</button>
   </div>
   <div class="toggle-content" id="super_exp">
     <p><strong>¿Qué datos tengo?</strong> Una cadena larga con un anillo aromático central y múltiples ramificaciones a ambos lados.</p>
@@ -1218,6 +1288,15 @@ table.master tr:nth-child(even){background:#fafbfc;}
   <div class="toggle-content" id="super_ans">
     <div class="answer-box">✅ Respuesta final (11 grupos): Nitrile · Ketone · Arene · Amide · Thiol · Ester · Alcohol · Ether · Haloalkane · Alkene · Amine</div>
   </div>
+  <div class="toggle-content" id="super_iupac">
+    <div class="rule-box" style="font-size:0.85rem;">
+      <strong>Grupo principal:</strong> éster (mayor prioridad presente) → sufijo "-oate".<br>
+      <strong>Lado del "ácido" del éster:</strong> un carbono con -NH-C(=O)-[anillo con cianoacetilo] y -CH2SH colgando → se nombra como sustituyente complejo entre corchetes.<br>
+      <strong>Lado del "alcohol" del éster:</strong> cadena de 3 carbonos con -OH en C2, conectada por éter a una cadena con Cl, alqueno y amina terminal.
+    </div>
+    <div class="answer-box">🏷️ Nombre IUPAC (simplificado, nivel 12vo grado): <strong>3-{[6-amino-1-(chloromethyl)hex-3-en-1-yl]oxy}-2-hydroxypropyl 2-{[4-(2-cyanoacetyl)phenyl]carbonylamino}-3-sulfanylpropanoate</strong>
+    </div>
+  </div>
   <div class="lesson-box">💡 Lo que aprendiste: una molécula "gigante" no es más difícil que las pequeñas — es solo más pasos del MISMO método. El anillo aromático suele ser tu punto de referencia central para dividir la molécula en dos mitades.</div>
   <div class="error-box">⚠️ Error común: intentar leer toda la molécula de un vistazo en vez de recorrerla segmento por segmento. En el taller, dibuja marcas (✓) sobre cada grupo que ya identificaste para no perderte ni repetir.</div>
 </div>
@@ -1228,13 +1307,14 @@ table.master tr:nth-child(even){background:#fafbfc;}
     <span class="problem-num">SÚPER-MOLÉCULA 2 &nbsp; <span class="diff-stars">⭐⭐⭐⭐</span></span>
     <span class="target-badge">🎯 Formato real de examen</span>
   </div>
-  <div class="compound-name">Compuesto complejo — 12 grupos funcionales (verificado con RDKit + SMARTS)</div>
-  <div class="statement">Identifica <strong>los 12 grupos funcionales</strong> presentes en esta molécula, en el orden en que aparecen a lo largo de la cadena principal. Esta molécula incluye un <strong>epóxido</strong> colgando de un carbono cuaternario — presta atención a esa ramificación.</div>
+  <div class="compound-name">Compuesto D · Fórmula: C23H23ClN2O7S</div>
+  <div class="statement">Identifica <strong>los 12 grupos funcionales</strong> presentes en esta molécula, en el orden en que aparecen a lo largo de la cadena principal.</div>
   <div class="mol-svg-box mol-xl"><div class="molbox" data-smiles="C#CC(=O)c1ccc(cc1)C(=O)OCC(O)COC1(CC(=O)N(CCCl)C(CS)=CC#N)CO1" data-id="mol_super2"></div></div>
   <div class="toggle-row">
     <button class="toggle-btn explain" onclick="toggleContent('super2_exp', this)">🧠 Ver explicación ▸</button>
     <button class="toggle-btn solve" onclick="toggleContent('super2_sol', this)">⚙️ Ver solución paso a paso ▸</button>
     <button class="toggle-btn answer" onclick="toggleContent('super2_ans', this)">✅ Ver respuesta ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('super2_iupac', this)">🏷️ Ver nombre IUPAC ▸</button>
   </div>
   <div class="toggle-content" id="super2_exp">
     <p><strong>¿Qué datos tengo?</strong> Una cadena principal con un anillo aromático, y una ramificación completa colgando de un carbono cuaternario que forma parte de un anillo epóxido.</p>
@@ -1258,6 +1338,15 @@ table.master tr:nth-child(even){background:#fafbfc;}
   <div class="toggle-content" id="super2_ans">
     <div class="answer-box">✅ Respuesta final (12 grupos): Alkyne · Ketone · Arene · Ester · Alcohol · Ether · Epoxide · Amide · Haloalkane · Alkene · Thiol · Nitrile</div>
   </div>
+  <div class="toggle-content" id="super2_iupac">
+    <div class="rule-box" style="font-size:0.85rem;">
+      <strong>Grupo principal:</strong> éster → sufijo "-oate".<br>
+      <strong>Lado del "ácido":</strong> anillo aromático con etinil-cetona en posición 4 → "4-(prop-2-ynoyl... )benzoate" simplificado a partir de la propargil-cetona.<br>
+      <strong>Lado del "alcohol":</strong> cadena con -OH, conectada por éter a un carbono espiro que forma parte del anillo epóxido y sostiene la rama con amida-tiol-nitrilo-alqueno-haloalcano.
+    </div>
+    <div class="answer-box">🏷️ Nombre IUPAC (simplificado, nivel 12vo grado): <strong>2-hydroxy-3-{[1-({[1-(2-chloroethyl)-2-cyano-1-sulfanylmethyl-vinyl]amino}carbonylmethyl)-2-oxiranyl]oxy}propyl 4-(prop-2-ynoyl)benzoate</strong>
+    </div>
+  </div>
   <div class="lesson-box">💡 Lo que aprendiste: cuando un carbono es "cuaternario" (4 enlaces a carbono/heteroátomos, sin H), es una señal de que probablemente sostiene una ramificación completa — no lo trates como el final de la cadena.</div>
   <div class="error-box">⚠️ Error común: quedarte solo en la cadena principal y no seguir la rama lateral que sale del carbono del epóxido — ahí están 4 de los 12 grupos.</div>
 </div>
@@ -1268,13 +1357,14 @@ table.master tr:nth-child(even){background:#fafbfc;}
     <span class="problem-num">SÚPER-MOLÉCULA 3 &nbsp; <span class="diff-stars">⭐⭐⭐⭐</span></span>
     <span class="target-badge">🎯 Formato real de examen</span>
   </div>
-  <div class="compound-name">Compuesto complejo — 12 grupos funcionales (verificado con RDKit + SMARTS)</div>
-  <div class="statement">Identifica <strong>los 12 grupos funcionales</strong> presentes en esta molécula. Esta es la más grande de las tres: tiene <strong>tres anillos aromáticos</strong> conectados por un puente <strong>azo (N=N)</strong>.</div>
+  <div class="compound-name">Compuesto E · Fórmula: C31H28ClN5O5S</div>
+  <div class="statement">Identifica <strong>los 12 grupos funcionales</strong> presentes en esta molécula.</div>
   <div class="mol-svg-box mol-xl"><div class="molbox" data-smiles="N#CC(=O)c1ccc(cc1)N=Nc2ccc(cc2)C(=O)N(CCN)c3ccc(cc3)C(CS)(Cl)COC4(CO4)C=CC=O" data-id="mol_super3"></div></div>
   <div class="toggle-row">
     <button class="toggle-btn explain" onclick="toggleContent('super3_exp', this)">🧠 Ver explicación ▸</button>
     <button class="toggle-btn solve" onclick="toggleContent('super3_sol', this)">⚙️ Ver solución paso a paso ▸</button>
     <button class="toggle-btn answer" onclick="toggleContent('super3_ans', this)">✅ Ver respuesta ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('super3_iupac', this)">🏷️ Ver nombre IUPAC ▸</button>
   </div>
   <div class="toggle-content" id="super3_exp">
     <p><strong>¿Qué datos tengo?</strong> Tres anillos aromáticos: los dos primeros conectados por un puente N=N (azo), el tercero conectado por una amida. Del tercer anillo cuelga una rama densa con varios grupos más.</p>
@@ -1297,6 +1387,15 @@ table.master tr:nth-child(even){background:#fafbfc;}
   </div>
   <div class="toggle-content" id="super3_ans">
     <div class="answer-box">✅ Respuesta final (12 grupos): Nitrile · Ketone · Arene · Azo compound · Amide · Amine · Haloalkane · Thiol · Ether · Epoxide · Alkene · Aldehyde</div>
+  </div>
+  <div class="toggle-content" id="super3_iupac">
+    <div class="rule-box" style="font-size:0.85rem;">
+      <strong>Grupo principal:</strong> amida (mayor prioridad presente) → sufijo "-amide".<br>
+      <strong>Sustituyente en el nitrógeno de la amida:</strong> cadena corta con amina terminal (-CH2CH2NH2) y el tercer anillo aromático con la rama densa (haloalcano, tiol, éter, epóxido, alqueno, aldehído).<br>
+      <strong>Cadena principal (el "ácido" de la amida):</strong> nitrilo-cetona-anillo-azo-anillo, nombrado como sustituyente completo antes del sufijo amida.
+    </div>
+    <div class="answer-box">🏷️ Nombre IUPAC (simplificado, nivel 12vo grado): <strong>N-(2-aminoethyl)-4-{[4-(cyanoacetyl)phenyl]diazenyl}-N-(4-{1-chloro-1-[(2-oxiranylmethoxy)methyl]-2-sulfanylethyl}phenyl)benzamide</strong>
+    </div>
   </div>
   <div class="lesson-box">💡 Lo que aprendiste: cuando hay VARIOS anillos aromáticos, cada uno cuenta como una instancia del MISMO grupo (areno) — no los sumes como grupos distintos, pero sí identifica qué conecta a cada uno (azo, amida, etc).</div>
   <div class="error-box">⚠️ Error común: contar "arene" tres veces como si fueran tres grupos funcionales distintos. Es un solo tipo de grupo (areno) que aparece tres veces en la molécula — cuenta tipos de grupo, no repeticiones.</div>
@@ -1348,10 +1447,11 @@ table.master tr:nth-child(even){background:#fafbfc;}
     <li><a href="#concepto">1. Concepto central</a></li>
     <li><a href="#baseclave">2. Base clave (21 grupos)</a></li>
     <li><a href="#tips">3. Tips y estrategias</a></li>
-    <li><a href="#basicos">4. Básicos ⭐ (20)</a></li>
-    <li><a href="#intermedios">5. Intermedios ⭐⭐ (8)</a></li>
-    <li><a href="#avanzados">6. Avanzados ⭐⭐⭐ (2)</a></li>
-    <li><a href="#supermolecula">7. 🎯 Súper-moléculas (3)</a></li>
+    <li><a href="#nomenclatura">4. Nomenclatura IUPAC</a></li>
+    <li><a href="#basicos">5. Básicos ⭐ (20)</a></li>
+    <li><a href="#intermedios">6. Intermedios ⭐⭐ (8)</a></li>
+    <li><a href="#avanzados">7. Avanzados ⭐⭐⭐ (2)</a></li>
+    <li><a href="#supermolecula">8. 🎯 Súper-moléculas (3)</a></li>
     <li><a href="#cheatsheet">Cheatsheet final</a></li>
   </ul>
 </div>
