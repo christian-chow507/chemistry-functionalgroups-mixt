@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organic Chemistry — Functional Groups & IUPAC Naming</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" id="MathJax-script" async></script>
+<script src="https://cdn.jsdelivr.net/npm/@rdkit/rdkit@2024.3.5-1.0.0/dist/RDKit_minimal.js"></script>
+<style>
+:root{
+  --white:#ffffff; --black:#1a1a1a; --green:#1b7a43; --blue:#1e5fa8; --blue-light:#eaf2fb;
+  --blue-mid:#c9def5; --blue-dark:#0d3b66; --lavender:#efe9fb; --lavender-border:#8b6fc9;
+  --amber:#b8720a; --amber-bg:#fff6e5; --amber-border:#e0a340; --red:#c0392b; --red-bg:#fdeeec;
+  --gray:#6b7280; --border:#e2e6ea;
+}
+*{box-sizing:border-box;}
+body{
+  font-family:'Segoe UI',Roboto,-apple-system,sans-serif; margin:0; padding:0;
+  background:#f7f8fa; color:var(--black); line-height:1.55;
+}
+.wrap{max-width:1000px; margin:0 auto; padding:0 20px 80px;}
+h1,h2,h3{color:var(--blue-dark);}
+h1{font-size:1.7rem;} h2{font-size:1.35rem; border-bottom:2px solid var(--blue-mid); padding-bottom:6px; margin-top:2.2rem;}
+h3{font-size:1.1rem;}
+
+/* PORTADA */
+.cover{
+  background:linear-gradient(135deg,var(--blue-dark),var(--blue)); color:white; text-align:center;
+  padding:40px 20px; border-radius:0 0 18px 18px; margin-bottom:10px;
+}
+.cover h1{color:white; font-size:2rem; margin:0 0 8px;}
+.cover .meta{font-size:0.95rem; opacity:0.9;}
+.cover .badge{display:inline-block; background:rgba(255,255,255,0.18); padding:4px 14px; border-radius:20px; margin-top:12px; font-size:0.85rem;}
+
+/* STICKY MODE BAR */
+.mode-bar{
+  position:sticky; top:0; z-index:100; background:var(--blue-dark); padding:10px 16px;
+  display:flex; gap:8px; justify-content:center; flex-wrap:wrap; box-shadow:0 2px 8px rgba(0,0,0,0.15);
+}
+.mode-btn{
+  background:rgba(255,255,255,0.12); color:white; border:2px solid transparent; border-radius:8px;
+  padding:8px 16px; font-size:0.85rem; font-weight:600; cursor:pointer; transition:all .15s;
+}
+.mode-btn:hover{background:rgba(255,255,255,0.22);}
+.mode-btn.active{background:white; color:var(--blue-dark); border-color:white;}
+.mode-btn[data-mode="crisis"].active{background:#ffd6d6; color:#8a1c1c;}
+.mode-btn[data-mode="urgente"].active{background:#ffe6c2; color:#8a4d0a;}
+.mode-btn[data-mode="corto"].active{background:#fff7c2; color:#7a6a00;}
+.mode-btn[data-mode="normal"].active{background:#d4f5df; color:#0f5c2e;}
+
+/* NAV BAR (Capa 1) */
+.topnav{
+  position:sticky; top:52px; z-index:99; background:white; border-bottom:1px solid var(--border);
+  display:flex; gap:18px; padding:10px 16px; overflow-x:auto; font-size:0.85rem; white-space:nowrap;
+}
+.topnav a{color:var(--gray); text-decoration:none; font-weight:600; padding:4px 2px; border-bottom:2px solid transparent;}
+.topnav a.active-link{color:var(--blue); border-bottom-color:var(--blue);}
+
+/* LAYOUT with TOC lateral */
+.layout{display:flex; gap:24px; align-items:flex-start; margin-top:20px;}
+.main-col{flex:1; min-width:0;}
+.toc-col{width:230px; flex-shrink:0; position:sticky; top:110px; max-height:80vh; overflow-y:auto;}
+.toc-col h4{font-size:0.8rem; text-transform:uppercase; color:var(--gray); margin:0 0 10px;}
+.toc-col ul{list-style:none; padding:0; margin:0; font-size:0.82rem;}
+.toc-col li{margin-bottom:6px;}
+.toc-col a{color:var(--gray); text-decoration:none; display:block; padding:3px 8px; border-radius:5px; border-left:3px solid transparent;}
+.toc-col a.toc-active{background:var(--blue-light); color:var(--blue); border-left-color:var(--blue);}
+@media(max-width:900px){
+  .toc-col{display:none;}
+  .toc-col.mobile-open{display:block; position:static; width:auto; max-height:none; margin-bottom:16px; background:white; border:1px solid var(--border); border-radius:10px; padding:12px;}
+}
+.toc-toggle-mobile{display:none;}
+@media(max-width:900px){.toc-toggle-mobile{display:block; margin:12px 0; background:var(--blue-light); border:1px solid var(--blue-mid); border-radius:8px; padding:8px 12px; font-size:0.85rem; color:var(--blue-dark); cursor:pointer; font-weight:600;}}
+
+/* LEE ESTO PRIMERO */
+.read-first{background:var(--blue-light); border:1px solid var(--blue-mid); border-radius:10px; padding:14px 18px; margin:16px 0; font-size:0.92rem;}
+.read-first strong{color:var(--blue-dark);}
+
+/* TABLA MAESTRA */
+table.master{width:100%; border-collapse:collapse; font-size:0.85rem; margin:14px 0;}
+table.master th{background:var(--blue-dark); color:white; padding:8px 10px; text-align:left;}
+table.master td{padding:8px 10px; border-bottom:1px solid var(--border);}
+table.master tr:nth-child(even){background:#fafbfc;}
+
+/* NOTA DE ADAPTACIONES */
+.adapt-note{background:var(--amber-bg); border-left:4px solid var(--amber-border); border-radius:0 8px 8px 0; padding:10px 16px; font-size:0.85rem; margin:14px 0;}
+
+/* CONCEPTO ESENCIAL */
+.concept-box{background:var(--blue-light); border-radius:12px; padding:16px 20px; margin:14px 0; border:1px solid var(--blue-mid);}
+.concept-box h3{margin-top:0;}
+.analogy{border-left:4px solid var(--amber-border); background:var(--amber-bg); padding:8px 14px; margin:10px 0; border-radius:0 8px 8px 0; font-size:0.88rem;}
+.rule-box{background:white; border:1px dashed var(--blue); border-radius:8px; padding:8px 14px; margin:10px 0; font-size:0.88rem;}
+.extra-content{background:var(--lavender); border:1px solid var(--lavender-border); border-radius:8px; padding:10px 14px; margin:10px 0; font-size:0.85rem;}
+
+/* GRUPO FUNCIONAL CARD (base clave) */
+.fg-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px; margin:16px 0;}
+.fg-card{background:white; border:2px solid var(--border); border-radius:10px; padding:12px; text-align:center; transition:transform .15s;}
+.fg-card:hover{transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.08);}
+.fg-card svg{width:100%; height:70px;}
+.fg-card .fg-name{font-weight:700; font-size:0.88rem; color:var(--blue-dark); margin-top:4px;}
+.fg-card .fg-suffix{font-size:0.78rem; color:var(--gray); font-style:italic;}
+.fg-card .fg-cat{font-size:0.7rem; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:4px;}
+.cat-hydro{color:#c0392b;} .cat-oxy{color:#1e5fa8;} .cat-halo{color:#d35400;}
+.cat-carbonyl{color:#5aa032;} .cat-nitro{color:#e07fb1;} .cat-sulfur{color:#c9a400;} .cat-aromatic{color:#1a2e5c;}
+
+/* PROBLEM CARD */
+.problem{background:white; border-radius:12px; border:1px solid var(--border); margin:18px 0; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,0.04);}
+.problem-head{padding:12px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;}
+.problem-head.diff-1{background:var(--blue-light);}
+.problem-head.diff-2{background:var(--blue-mid);}
+.problem-head.diff-3{background:#9dc3e8;}
+.problem-num{font-weight:700; color:var(--blue-dark);}
+.target-badge{background:#fff; color:var(--red); border:1.5px solid var(--red); border-radius:14px; padding:2px 10px; font-size:0.75rem; font-weight:700;}
+.compound-name{font-family:'Consolas',monospace; background:#fffbe6; border:1px solid #f0d878; padding:6px 12px; border-radius:6px; margin:10px 18px 4px; font-size:0.9rem; display:inline-block;}
+.statement{padding:0 18px; font-size:0.92rem;}
+.mol-svg-box{padding:10px 18px; text-align:center; min-height:260px; display:flex; align-items:center; justify-content:center;}
+.mol-svg-box svg{max-width:520px; width:100%; height:auto;}
+.mol-svg-box.mol-xl{min-height:420px;}
+.mol-svg-box.mol-xl svg{max-width:100%; width:100%; height:auto; max-height:420px;}
+@media(max-width:900px){
+  .mol-svg-box{min-height:220px;}
+  .mol-svg-box svg{max-width:100%;}
+  .mol-svg-box.mol-xl{min-height:320px;}
+  .mol-svg-box.mol-xl svg{max-height:320px;}
+}
+.mol-loading{font-size:0.78rem; color:var(--gray); font-style:italic;}
+.fg-card .molbox{min-height:75px; display:flex; align-items:center; justify-content:center;}
+.fg-card .molbox svg{max-width:100%; max-height:75px;}
+.toggle-row{padding:10px 18px; display:flex; gap:10px; flex-wrap:wrap;}
+.toggle-btn{
+  background:var(--blue-light); border:1.5px solid var(--blue-mid); color:var(--blue-dark);
+  padding:7px 14px; border-radius:8px; font-size:0.83rem; font-weight:600; cursor:pointer;
+}
+.toggle-btn.explain{background:#e9f3ff;}
+.toggle-btn.solve{background:#eef7ee;}
+.toggle-btn.answer{background:#fff4e0; border-color:#f0c878;}
+.toggle-btn.active{background:var(--blue); color:white;}
+.toggle-btn.answer.active{background:var(--green); border-color:var(--green); color:white;}
+.toggle-content{max-height:0; overflow:hidden; transition:max-height .35s ease; padding:0 18px; font-size:0.87rem;}
+.toggle-content.open{max-height:4000px; padding:10px 18px 16px;}
+.toggle-content .step{border-left:3px solid var(--blue); padding:4px 12px; margin:8px 0;}
+.answer-box{background:#e9f9ee; border-left:4px solid var(--green); color:#0f5c2e; padding:8px 16px; margin:10px 18px; border-radius:0 8px 8px 0; font-weight:600; font-size:0.9rem;}
+.lesson-box{background:var(--amber-bg); border-left:4px solid var(--amber-border); padding:8px 16px; margin:8px 18px; border-radius:0 8px 8px 0; font-size:0.85rem;}
+.error-box{background:var(--red-bg); border-left:4px solid var(--red); padding:8px 16px; margin:8px 18px 16px; border-radius:0 8px 8px 0; font-size:0.85rem; color:#8a1c1c;}
+.diff-stars{font-size:0.9rem;}
+
+/* CHEATSHEET */
+.cheatsheet{background:var(--blue-dark); color:white; border-radius:14px; padding:20px 24px; margin-top:24px;}
+.cheatsheet h2{color:white; border-bottom-color:rgba(255,255,255,0.3);}
+.cheat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:12px;}
+.cheat-block{background:rgba(255,255,255,0.08); border-radius:10px; padding:12px 14px; font-size:0.82rem;}
+.cheat-block h4{margin:0 0 6px; color:#a9d0ff;}
+
+/* MINIMAP */
+#minimap{position:fixed; bottom:20px; right:20px; z-index:200; background:white; border:1px solid var(--border); border-radius:10px; padding:8px; box-shadow:0 2px 10px rgba(0,0,0,0.15); display:none;}
+#minimap.visible{display:block;}
+#minimap .dots{display:flex; flex-direction:column; gap:4px; max-height:260px; overflow-y:auto;}
+.mm-dot{width:10px; height:10px; border-radius:50%; background:#c7ccd1; cursor:pointer;}
+.mm-dot.visited{background:var(--blue);}
+#minimap-toggle{position:fixed; bottom:20px; right:20px; z-index:201; background:var(--blue-dark); color:white; border:none; border-radius:50%; width:42px; height:42px; font-size:1.1rem; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,0.2);}
+@media(max-width:900px){#minimap, #minimap-toggle{display:none !important;}}
+
+.warn-orange{background:#fff3e0; border:1.5px dashed #e08a1e; border-radius:8px; padding:8px 14px; font-size:0.82rem; color:#8a5a0a; margin:10px 18px;}
+
+/* mode visibility classes controlled by JS */
+.mode-hide{display:none !important;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ MODE BAR ═══════════════ -->
+<div class="mode-bar">
+  <button class="mode-btn" data-mode="crisis" onclick="setMode('crisis')">🔴 CRISIS &lt;24h</button>
+  <button class="mode-btn" data-mode="urgente" onclick="setMode('urgente')">🟠 URGENTE 2-3d</button>
+  <button class="mode-btn" data-mode="corto" onclick="setMode('corto')">🟡 CORTO 1 sem</button>
+  <button class="mode-btn active" data-mode="normal" onclick="setMode('normal')">🟢 NORMAL +2 sem</button>
+</div>
+
+<!-- ═══════════════ TOP NAV (Capa 1) ═══════════════ -->
+<div class="topnav" id="topnav">
+  <a href="#concepto">Concepto</a>
+  <a href="#baseclave">Base clave</a>
+  <a href="#tips">Tips</a>
+  <a href="#nomenclatura">Nomenclatura IUPAC</a>
+  <a href="#basicos">Básicos</a>
+  <a href="#intermedios">Intermedios</a>
+  <a href="#avanzados">Avanzados</a>
+  <a href="#supermolecula">Súper-moléculas</a>
+  <a href="#cheatsheet">Cheatsheet</a>
+</div>
+
+<div class="wrap">
+
+<!-- ═══════════════ PORTADA ═══════════════ -->
+<div class="cover">
+  <h1>Organic Chemistry — Functional Groups</h1>
+  <div class="meta">IUPAC Naming of Organic Compounds with Functional Groups</div>
+  <div class="meta">12vo grado · Taller en clase</div>
+  <div class="badge">21 grupos funcionales · Reconocimiento + nomenclatura básica</div>
+</div>
+
+<!-- ═══════════════ LEE ESTO PRIMERO ═══════════════ -->
+<div class="read-first">
+  <strong>Lee esto primero:</strong> este taller cubre los 21 grupos funcionales de la imagen de tu profesor (hidrocarburos, heteroátomos de oxígeno, halógenos, carbonilos, nitrogenados, azufre, aromáticos) y termina con el ejercicio real del día: reconocer <em>todos</em> los grupos funcionales dentro de una sola molécula gigante.
+  Lo más probable en el taller: que te den la súper-molécula directo y tengas que identificar cada grupo sin apoyo — por eso este documento va de <strong>memorización rápida → reconocimiento en compuestos pequeños → reconocimiento en compuestos con 3-7 grupos → la súper-molécula final con 11 grupos</strong>.
+  Cada molécula se dibuja con RDKit.js (geometría 2D real, no aproximada) para que veas exactamente cómo luce cada grupo en la estructura.
+</div>
+
+<!-- ═══════════════ TABLA MAESTRA ═══════════════ -->
+<table class="master">
+  <tr><th>Concepto</th><th>Enfoque</th><th>Referencia</th></tr>
+  <tr><td>21 grupos funcionales</td><td>Patrón visual + sufijo/prefijo IUPAC</td><td>Base clave (sección 2)</td></tr>
+  <tr><td>Reconocimiento en compuesto simple</td><td>1 grupo funcional por molécula</td><td>Básicos ⭐ (20 problemas)</td></tr>
+  <tr><td>Reconocimiento combinado</td><td>3-4 grupos en una molécula</td><td>Intermedios ⭐⭐ (8 problemas)</td></tr>
+  <tr><td>Reconocimiento denso</td><td>5-8 grupos en una molécula</td><td>Avanzados ⭐⭐⭐ (2 problemas)</td></tr>
+  <tr><td>Súper-molécula de examen</td><td>11 grupos funcionales simultáneos</td><td>Sección final 🎯</td></tr>
+</table>
+
+<div class="adapt-note">
+  <strong>⚠️ Nota de adaptaciones:</strong> los 30 compuestos de práctica y la súper-molécula final fueron diseñados y <strong>verificados químicamente con RDKit</strong> (validez de SMILES + detección de patrones SMARTS) para garantizar que cada grupo funcional etiquetado existe realmente en la estructura — no son ejemplos aproximados.
+</div>
+
+<div class="toc-toggle-mobile" onclick="document.getElementById('tocCol').classList.toggle('mobile-open')">📑 Ver índice del documento</div>
+
+<div class="layout">
+<div class="main-col">
+
+<!-- ═══════════════ CONCEPTO CENTRAL ═══════════════ -->
+<h2 id="concepto">1. Concepto central</h2>
+
+<div class="concept-box">
+  <h3>¿Qué es un grupo funcional?</h3>
+  <p>Es un átomo o conjunto de átomos dentro de una molécula orgánica responsable de <strong>cómo reacciona</strong> esa molécula. El resto de la cadena (representado como "R") casi no importa para la reactividad — lo que importa es el grupo.</p>
+  <div class="analogy">🔑 <strong>Analogía:</strong> Piensa en la molécula como una llave (R) con distintas "puntas" intercambiables (grupos funcionales). La cerradura que abre depende de la punta, no del resto de la llave.</div>
+  <div class="rule-box"><strong>Regla clave:</strong> Reconocer un grupo funcional = reconocer un <em>patrón de átomos y enlaces específico</em> (ej. C=O, O-H, C≡N), sin importar qué tan larga o compleja sea el resto de la cadena.</div>
+</div>
+
+<div class="concept-box">
+  <h3>Las 7 categorías (como en la imagen del profesor)</h3>
+  <table class="master">
+    <tr><th>Categoría</th><th>Grupos incluidos</th><th>Patrón común</th></tr>
+    <tr><td style="color:#c0392b">🔴 Hidrocarburos</td><td>Alkane, Alkene, Alkyne</td><td>Solo C-H, C-C, C=C, C≡C</td></tr>
+    <tr><td style="color:#1e5fa8">🔵 Oxígeno simple</td><td>Alcohol, Ether, Epoxide</td><td>C-O-H o C-O-C</td></tr>
+    <tr><td style="color:#d35400">🟠 Halógeno</td><td>Haloalkane</td><td>C-X (X = F,Cl,Br,I)</td></tr>
+    <tr><td style="color:#5aa032">🟢 Carbonilo</td><td>Aldehyde, Ketone, Acid, Anhydride, Ester, Amide, Acyl halide</td><td>Todos tienen C=O</td></tr>
+    <tr><td style="color:#e07fb1">🩷 Nitrógeno</td><td>Amine, Nitrile, Imine, Isocyanate, Azo</td><td>Contienen N</td></tr>
+    <tr><td style="color:#c9a400">🟡 Azufre</td><td>Thiol</td><td>C-S-H</td></tr>
+    <tr><td style="color:#1a2e5c">🔵 Aromático</td><td>Arene</td><td>Anillo bencénico</td></tr>
+  </table>
+</div>
+
+<div class="extra-content mode-hide" data-min-mode="corto">
+  <strong>[Contenido adicional]</strong> La familia carbonilo (verde) es la más grande porque todos comparten el grupo C=O como base — lo que cambia es qué está pegado al otro lado del carbono: -OH (ácido), -O-R (ester), -N (amida), -X (haluro de acilo), -O-C=O (anhídrido), o nada extra (aldehído/cetona). Dominar el "árbol de decisión" del carbonilo resuelve automáticamente 7 de los 21 grupos.
+</div>
+
+<!-- ═══════════════ BASE CLAVE — 21 GRUPOS ═══════════════ -->
+<h2 id="baseclave">2. Base clave — los 21 grupos funcionales</h2>
+<p style="font-size:0.9rem">Esta es tu tabla de memorización rápida. No la aprendas uno por uno durante horas: <strong>reconoce el patrón de átomos</strong>, no el ejemplo completo. Cada tarjeta muestra el compuesto más simple posible de cada grupo, dibujado con geometría real.</p>
+
+<h3 style="color:#c0392b">🔴 Hidrocarburos</h3>
+<div class="fg-grid">
+  <div class="fg-card"><div class="fg-cat cat-hydro">Hydrocarbon</div><div class="molbox" data-smiles="CCC" data-id="mfg1"></div><div class="fg-name">ALKANE</div><div class="fg-suffix">-ane · e.g. propane</div></div>
+  <div class="fg-card"><div class="fg-cat cat-hydro">Hydrocarbon</div><div class="molbox" data-smiles="CC=C" data-id="mfg2"></div><div class="fg-name">ALKENE</div><div class="fg-suffix">-ene · e.g. propene</div></div>
+  <div class="fg-card"><div class="fg-cat cat-hydro">Hydrocarbon</div><div class="molbox" data-smiles="CC#C" data-id="mfg3"></div><div class="fg-name">ALKYNE</div><div class="fg-suffix">-yne · e.g. propyne</div></div>
+</div>
+
+<h3 style="color:#1e5fa8">🔵 Heteroátomos de oxígeno simples</h3>
+<div class="fg-grid">
+  <div class="fg-card"><div class="fg-cat cat-oxy">Oxygen</div><div class="molbox" data-smiles="CCO" data-id="mfg4"></div><div class="fg-name">ALCOHOL</div><div class="fg-suffix">-ol · e.g. ethanol</div></div>
+  <div class="fg-card"><div class="fg-cat cat-oxy">Oxygen</div><div class="molbox" data-smiles="CCOCC" data-id="mfg5"></div><div class="fg-name">ETHER</div><div class="fg-suffix">-oxy- -ane · e.g. ethoxyethane</div></div>
+  <div class="fg-card"><div class="fg-cat cat-oxy">Oxygen</div><div class="molbox" data-smiles="C1CO1" data-id="mfg6"></div><div class="fg-name">EPOXIDE</div><div class="fg-suffix">-ene oxide · e.g. ethene oxide</div></div>
+</div>
+
+<h3 style="color:#d35400">🟠 Halógeno</h3>
+<div class="fg-grid">
+  <div class="fg-card"><div class="fg-cat cat-halo">Halogen</div><div class="molbox" data-smiles="CCCl" data-id="mfg7"></div><div class="fg-name">HALOALKANE</div><div class="fg-suffix">halo- · e.g. chloroethane</div></div>
+</div>
+
+<h3 style="color:#5aa032">🟢 Compuestos carbonilo (todos tienen C=O)</h3>
+<div class="fg-grid">
+  <div class="fg-card"><div class="fg-cat cat-carbonyl">Carbonyl</div><div class="molbox" data-smiles="CC=O" data-id="mfg8"></div><div class="fg-name">ALDEHYDE</div><div class="fg-suffix">-al · e.g. ethanal</div></div>
+  <div class="fg-card"><div class="fg-cat cat-carbonyl">Carbonyl</div><div class="molbox" data-smiles="CC(=O)C" data-id="mfg9"></div><div class="fg-name">KETONE</div><div class="fg-suffix">-one · e.g. propanone</div></div>
+  <div class="fg-card"><div class="fg-cat cat-carbonyl">Carbonyl</div><div class="molbox" data-smiles="CC(=O)O" data-id="mfg10"></div><div class="fg-name">CARBOXYLIC ACID</div><div class="fg-suffix">-oic acid · e.g. ethanoic acid</div></div>
+  <div class="fg-card"><div class="fg-cat cat-carbonyl">Carbonyl</div><div class="molbox" data-smiles="CC(=O)OC(=O)C" data-id="mfg11"></div><div class="fg-name">ACID ANHYDRIDE</div><div class="fg-suffix">-oic anhydride</div></div>
+  <div class="fg-card"><div class="fg-cat cat-carbonyl">Carbonyl</div><div class="molbox" data-smiles="COC(=O)C" data-id="mfg12"></div><div class="fg-name">ESTER</div><div class="fg-suffix">-yl -oate · e.g. methyl ethanoate</div></div>
+  <div class="fg-card"><div class="fg-cat cat-carbonyl">Carbonyl</div><div class="molbox" data-smiles="CC(=O)N" data-id="mfg13"></div><div class="fg-name">AMIDE</div><div class="fg-suffix">-amide · e.g. ethanamide</div></div>
+  <div class="fg-card"><div class="fg-cat cat-carbonyl">Carbonyl</div><div class="molbox" data-smiles="CC(=O)Cl" data-id="mfg14"></div><div class="fg-name">ACYL HALIDE</div><div class="fg-suffix">-oyl halide · e.g. ethanoyl chloride</div></div>
+</div>
+
+<h3 style="color:#e07fb1">🩷 Nitrogenados</h3>
+<div class="fg-grid">
+  <div class="fg-card"><div class="fg-cat cat-nitro">Nitrogen</div><div class="molbox" data-smiles="CCN" data-id="mfg15"></div><div class="fg-name">AMINE</div><div class="fg-suffix">-amine · e.g. ethanamine</div></div>
+  <div class="fg-card"><div class="fg-cat cat-nitro">Nitrogen</div><div class="molbox" data-smiles="CC#N" data-id="mfg16"></div><div class="fg-name">NITRILE</div><div class="fg-suffix">-nitrile · e.g. ethanenitrile</div></div>
+  <div class="fg-card"><div class="fg-cat cat-nitro">Nitrogen</div><div class="molbox" data-smiles="CC=N" data-id="mfg17"></div><div class="fg-name">IMINE</div><div class="fg-suffix">-imine · e.g. ethanimine</div></div>
+  <div class="fg-card"><div class="fg-cat cat-nitro">Nitrogen</div><div class="molbox" data-smiles="CCN=C=O" data-id="mfg18"></div><div class="fg-name">ISOCYANATE</div><div class="fg-suffix">-yl isocyanate</div></div>
+  <div class="fg-card"><div class="fg-cat cat-nitro">Nitrogen</div><div class="molbox" data-smiles="CC/N=N/CC" data-id="mfg19"></div><div class="fg-name">AZO COMPOUND</div><div class="fg-suffix">azo- · e.g. azoethane</div></div>
+</div>
+
+<h3 style="color:#c9a400">🟡 Azufre</h3>
+<div class="fg-grid">
+  <div class="fg-card"><div class="fg-cat cat-sulfur">Sulfur</div><div class="molbox" data-smiles="CCS" data-id="mfg20"></div><div class="fg-name">THIOL</div><div class="fg-suffix">-thiol · e.g. ethanethiol</div></div>
+</div>
+
+<h3 style="color:#1a2e5c">🔵 Aromático</h3>
+<div class="fg-grid">
+  <div class="fg-card"><div class="fg-cat cat-aromatic">Aromatic</div><div class="molbox" data-smiles="CCc1ccccc1" data-id="mfg21"></div><div class="fg-name">ARENE</div><div class="fg-suffix">-yl benzene · e.g. ethyl benzene</div></div>
+</div>
+
+<!-- ═══════════════ TIPS Y ESTRATEGIAS ═══════════════ -->
+<h2 id="tips">3. Tips y estrategias</h2>
+<div class="concept-box">
+  <ul style="font-size:0.9rem; margin:0; padding-left:20px;">
+    <li><strong>Escanea de "más específico" a "menos específico":</strong> primero busca N y S (son raros, saltan a la vista), luego busca C=O (define toda la familia carbonilo), y al final revisa enlaces C-C simples/dobles/triples.</li>
+    <li><strong>El árbol del carbonilo:</strong> ¿ves C=O? → mira qué está pegado al otro lado: nada extra = <em>cetona/aldehído</em>; -OH = <em>ácido</em>; -O-C = <em>ester</em>; -N = <em>amida</em>; -X = <em>haluro de acilo</em>; -O-C(=O)- = <em>anhídrido</em>.</li>
+    <li><strong>No confundas ester con ácido:</strong> el ácido siempre tiene un H disponible en el oxígeno (-OH); el ester tiene ese oxígeno unido a otro carbono (-O-R).</li>
+    <li><strong>Anillo con líneas alternas dentro = areno.</strong> Si ves ese anillo, root del compuesto suele ser "benzene" o "-benzene" como sufijo.</li>
+  </ul>
+</div>
+<div class="warn-orange">⚠️ Error común de examen: confundir imina (C=N) con nitrilo (C≡N) — cuenta los enlaces entre C y N.</div>
+
+<!-- ═══════════════ NOMENCLATURA IUPAC ═══════════════ -->
+<h2 id="nomenclatura">4. Cómo construir el nombre IUPAC</h2>
+<div class="read-first">
+  <strong>El profesor exige el nombre IUPAC, no solo identificar el grupo.</strong> Esta sección enseña el método paso a paso. Más abajo, cada problema y súper-molécula tiene un toggle "Ver nombre IUPAC" — practica construyendo el nombre TÚ MISMO antes de abrirlo.
+</div>
+
+<div class="concept-box">
+  <h3>Paso 1 — Encuentra el grupo funcional principal</h3>
+  <p>Cuando una molécula tiene varios grupos funcionales, <strong>solo uno se nombra como sufijo</strong> (el de mayor prioridad); todos los demás se nombran como prefijos. El orden de prioridad (resumen para 12vo grado, de mayor a menor):</p>
+  <div class="rule-box" style="font-size:0.85rem;">
+    Ácido carboxílico &gt; Anhídrido &gt; Éster &gt; Haluro de acilo &gt; Amida &gt; Nitrilo &gt; Aldehído &gt; Cetona &gt; Alcohol &gt; Amina &gt; (alqueno/alquino/éter/haloalcano/tiol — siempre como prefijo, nunca como sufijo principal)
+  </div>
+  <div class="analogy">🔑 <strong>Analogía:</strong> es como elegir apellido en una familia con muchos títulos — el grupo de mayor "rango" se convierte en el sufijo del nombre; el resto son solo adjetivos (prefijos) delante del nombre.</div>
+</div>
+
+<div class="concept-box">
+  <h3>Paso 2 — Encuentra la cadena principal</h3>
+  <p>La cadena principal es la más larga que <strong>contiene el grupo funcional principal</strong> (no necesariamente la cadena más larga de toda la molécula si esa cadena no pasa por el grupo principal).</p>
+  <div class="rule-box" style="font-size:0.85rem;">Cuenta los carbonos de esa cadena → ese número define el prefijo (met-1, et-2, prop-3, but-4, pent-5, hex-6...).</div>
+</div>
+
+<div class="concept-box">
+  <h3>Paso 3 — Numera la cadena</h3>
+  <p>Numera desde el extremo que le dé el <strong>localizador más bajo al grupo principal</strong>. Si hay empate, el localizador más bajo se le da al primer punto de diferencia entre sustituyentes.</p>
+  <div class="rule-box" style="font-size:0.85rem;">Ejemplo: en un ácido carboxílico, el carbono del -COOH siempre es el carbono 1 (no se numera al revés).</div>
+</div>
+
+<div class="concept-box">
+  <h3>Paso 4 — Nombra los sustituyentes (prefijos)</h3>
+  <p>Todo lo que no sea el grupo principal se nombra como prefijo, con su localizador (número de carbono) delante:</p>
+  <div class="rule-box" style="font-size:0.85rem;">
+    -OH → hydroxy- · -Cl/-Br/-F/-I → chloro-/bromo-/fluoro-/iodo- · -NH2 → amino- · C=O (cetona como sustituyente) → oxo- · -O-R → alcoxy- (ej. methoxy-) · -SH → sulfanyl-
+  </div>
+  <p>Los prefijos van en <strong>orden alfabético</strong> (no en el orden en que aparecen en la cadena), cada uno con su localizador. Ejemplo: <em>3-chloro-2-hydroxy...</em> (chloro antes que hydroxy, alfabéticamente).</p>
+</div>
+
+<div class="concept-box">
+  <h3>Paso 5 — Ensambla el nombre completo</h3>
+  <div class="rule-box" style="font-size:0.85rem;">
+    [localizadores + prefijos en orden alfabético] + [nombre de cadena principal] + [sufijo del grupo principal]
+  </div>
+  <p>Ejemplo completo: <strong>3-chloro-2-hydroxypropanoic acid</strong> → cadena de 3 carbonos (propan-), grupo principal ácido (-oic acid), sustituyentes cloro en C3 e hidroxi en C2, en orden alfabético.</p>
+</div>
+
+<div class="extra-content mode-hide" data-min-mode="corto">
+  <strong>[Contenido adicional]</strong> Cuando el grupo funcional principal está fuera de la cadena principal (ej. un éster donde el ácido y el alcohol son cadenas distintas), el nombre se separa en dos palabras: [nombre del alcohol como sustituyente "-yl"] + [nombre del ácido con sufijo "-oate"]. Ejemplo: <em>methyl ethanoate</em> = "methyl" (viene del alcohol metanol) + "ethanoate" (viene del ácido etanoico).
+</div>
+
+<div class="warn-orange">⚠️ Error común: nombrar los sustituyentes en el orden en que aparecen en la cadena en vez de orden alfabético — el profesor SIEMPRE revisa esto.</div>
+
+<!-- ═══════════════ NIVEL BÁSICO ═══════════════ -->
+<h2 id="basicos">5. Práctica progresiva — Nivel básico ⭐ (1 grupo funcional)</h2>
+<p style="font-size:0.9rem">Objetivo: identifica el único grupo funcional presente en cada molécula pequeña.</p>
+
+
+<div class="problem" data-diff="1" id="p1">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P1 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Propene</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CC=C" data-id="mol_p1"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p1_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p1_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p1_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p1_exp">
+    <p><strong>¿Qué datos tengo?</strong> Hay un enlace doble C=C en la cadena.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Alkene).</p>
+  </div>
+  <div class="toggle-content" id="p1_sol">
+    <div class="step">① Identifica los enlaces entre carbonos: hay un doble enlace (C=C) entre el primer y segundo carbono.</div><div class="step">② No hay heteroátomos (O, N, S, halógenos) en la molécula.</div><div class="step">③ Un doble enlace C=C sin nada más = alqueno.</div>
+  </div>
+  <div class="toggle-content" id="p1_ans">
+    <div class="answer-box">✅ Respuesta final: Alkene (alqueno)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: El sufijo -ene siempre indica un doble enlace C=C en la cadena principal.</div>
+  
+</div>
+
+<div class="problem" data-diff="1" id="p2">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P2 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Propyne</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CC#C" data-id="mol_p2"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p2_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p2_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p2_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p2_exp">
+    <p><strong>¿Qué datos tengo?</strong> Hay un enlace triple entre dos carbonos.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Alkyne).</p>
+  </div>
+  <div class="toggle-content" id="p2_sol">
+    <div class="step">① Cuenta los enlaces entre el carbono 1 y 2: son tres líneas (triple enlace).</div><div class="step">② Sin heteroátomos presentes.</div><div class="step">③ Triple enlace C≡C = alquino.</div>
+  </div>
+  <div class="toggle-content" id="p2_ans">
+    <div class="answer-box">✅ Respuesta final: Alkyne (alquino)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: El sufijo -yne indica triple enlace; distíngelo del doble (-ene) contando líneas de enlace.</div>
+  <div class="error-box">⚠️ <strong>Error común:</strong> Confundir doble con triple enlace al leer rápido la estructura.</div>
+</div>
+
+<div class="problem" data-diff="1" id="p3">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P3 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Propan-1-ol</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CCCO" data-id="mol_p3"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p3_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p3_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p3_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p3_exp">
+    <p><strong>¿Qué datos tengo?</strong> Hay un grupo -OH al final de la cadena.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Alcohol).</p>
+  </div>
+  <div class="toggle-content" id="p3_sol">
+    <div class="step">① Localiza el oxígeno: está unido a un carbono y a un hidrógeno (C-O-H).</div><div class="step">② Ese oxígeno NO está unido a otro carbono del otro lado.</div><div class="step">③ C-O-H = alcohol.</div>
+  </div>
+  <div class="toggle-content" id="p3_ans">
+    <div class="answer-box">✅ Respuesta final: Alcohol</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: El alcohol siempre termina en -OH con hidrógeno libre en el oxígeno.</div>
+  
+</div>
+
+<div class="problem" data-diff="1" id="p4">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P4 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Ethoxyethane (diethyl ether)</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CCOCC" data-id="mol_p4"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p4_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p4_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p4_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p4_exp">
+    <p><strong>¿Qué datos tengo?</strong> El oxígeno está entre dos carbonos, sin hidrógeno.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Ether).</p>
+  </div>
+  <div class="toggle-content" id="p4_sol">
+    <div class="step">① Localiza el oxígeno: está unido a un carbono a cada lado (C-O-C).</div><div class="step">② No hay H sobre ese oxígeno (a diferencia del alcohol).</div><div class="step">③ C-O-C = éter.</div>
+  </div>
+  <div class="toggle-content" id="p4_ans">
+    <div class="answer-box">✅ Respuesta final: Ether (éter)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: Distingue éter de alcohol: el éter no tiene H sobre el oxígeno, el alcohol sí.</div>
+  <div class="error-box">⚠️ <strong>Error común:</strong> Confundir éter con alcohol por tener ambos un solo oxígeno.</div>
+</div>
+
+<div class="problem" data-diff="1" id="p5">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P5 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Ethylene oxide (oxirane)</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="C1CO1" data-id="mol_p5"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p5_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p5_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p5_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p5_exp">
+    <p><strong>¿Qué datos tengo?</strong> El oxígeno forma parte de un anillo de 3 miembros.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Epoxide).</p>
+  </div>
+  <div class="toggle-content" id="p5_sol">
+    <div class="step">① Observa que el oxígeno cierra un anillo pequeño junto con 2 carbonos.</div><div class="step">② Anillo de 3 átomos con un oxígeno = epóxido.</div><div class="step">③ Es un caso especial de éter cíclico.</div>
+  </div>
+  <div class="toggle-content" id="p5_ans">
+    <div class="answer-box">✅ Respuesta final: Epoxide (epóxido)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: El epóxido es un éter dentro de un anillo tensionado de 3 miembros — muy reactivo.</div>
+  
+</div>
+
+<div class="problem" data-diff="1" id="p6">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P6 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">1-chloropropane</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CCCCl" data-id="mol_p6"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p6_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p6_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p6_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p6_exp">
+    <p><strong>¿Qué datos tengo?</strong> Hay un átomo de cloro unido a un carbono sp3.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Haloalkane).</p>
+  </div>
+  <div class="toggle-content" id="p6_sol">
+    <div class="step">① Identifica el halógeno (Cl) en la estructura.</div><div class="step">② Está unido directamente a un carbono de la cadena (no a un anillo aromático ni a un carbono con doble enlace).</div><div class="step">③ C-Cl en cadena simple = haloalcano.</div>
+  </div>
+  <div class="toggle-content" id="p6_ans">
+    <div class="answer-box">✅ Respuesta final: Haloalkane (haloalcano)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: Cualquier halógeno (F, Cl, Br, I) unido a la cadena principal = haloalcano, con prefijo halo-.</div>
+  
+</div>
+
+<div class="problem" data-diff="1" id="p7">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P7 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Propanal</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CCC=O" data-id="mol_p7"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p7_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p7_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p7_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p7_exp">
+    <p><strong>¿Qué datos tengo?</strong> El C=O está en el extremo de la cadena, con un H.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Aldehyde).</p>
+  </div>
+  <div class="toggle-content" id="p7_sol">
+    <div class="step">① Localiza el C=O (carbonilo).</div><div class="step">② Verifica su posición: está en el carbono terminal de la cadena (con un H adicional implícito).</div><div class="step">③ C=O en posición terminal = aldehído.</div>
+  </div>
+  <div class="toggle-content" id="p7_ans">
+    <div class="answer-box">✅ Respuesta final: Aldehyde (aldehído)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: El aldehído SIEMPRE está en el extremo de la cadena (carbono 1); si está en medio, es cetona.</div>
+  <div class="error-box">⚠️ <strong>Error común:</strong> Confundir aldehído con cetona por no fijarse en la posición del C=O.</div>
+</div>
+
+<div class="problem" data-diff="1" id="p8">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P8 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Butan-2-one</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CCC(=O)C" data-id="mol_p8"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p8_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p8_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p8_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p8_exp">
+    <p><strong>¿Qué datos tengo?</strong> El C=O está en medio de la cadena, entre dos carbonos.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Ketone).</p>
+  </div>
+  <div class="toggle-content" id="p8_sol">
+    <div class="step">① Localiza el C=O.</div><div class="step">② Verifica que está flanqueado por carbono a ambos lados (no en el extremo).</div><div class="step">③ C=O en posición interna = cetona.</div>
+  </div>
+  <div class="toggle-content" id="p8_ans">
+    <div class="answer-box">✅ Respuesta final: Ketone (cetona)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: La cetona tiene el C=O flanqueado por dos carbonos; el aldehído lo tiene en el extremo.</div>
+  
+</div>
+
+<div class="problem" data-diff="1" id="p9">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P9 &nbsp; <span class="diff-stars">⭐</span></span>
+    <span class="target-badge">🎯 Probable examen</span>
+  </div>
+  <div class="compound-name">Propanoic acid</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CCC(=O)O" data-id="mol_p9"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p9_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p9_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p9_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p9_exp">
+    <p><strong>¿Qué datos tengo?</strong> Hay un grupo C(=O)-OH al final de la cadena.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Carboxylic acid).</p>
+  </div>
+  <div class="toggle-content" id="p9_sol">
+    <div class="step">① Localiza el C=O.</div><div class="step">② Verifica que el mismo carbono también está unido a un -OH.</div><div class="step">③ C(=O)-OH juntos en el mismo carbono = ácido carboxílico.</div>
+  </div>
+  <div class="toggle-content" id="p9_ans">
+    <div class="answer-box">✅ Respuesta final: Carboxylic acid (ácido carboxílico)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: El ácido carboxílico combina C=O y O-H en el MISMO carbono terminal — es la firma más reconocible del examen.</div>
+  
+</div>
+
+<div class="problem" data-diff="1" id="p10">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P10 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Ethanoic anhydride</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CC(=O)OC(=O)C" data-id="mol_p10"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p10_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p10_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p10_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p10_exp">
+    <p><strong>¿Qué datos tengo?</strong> Dos grupos C=O conectados por un oxígeno central.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Acid anhydride).</p>
+  </div>
+  <div class="toggle-content" id="p10_sol">
+    <div class="step">① Localiza los dos carbonilos (C=O).</div><div class="step">② Observa que comparten un oxígeno puente entre ellos: C(=O)-O-C(=O).</div><div class="step">③ Ese patrón doble-carbonilo-con-oxígeno-puente = anhídrido de ácido.</div>
+  </div>
+  <div class="toggle-content" id="p10_ans">
+    <div class="answer-box">✅ Respuesta final: Acid anhydride (anhídrido de ácido)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: El anhídrido es literalmente 'dos ácidos carboxílicos que perdieron una molécula de agua entre ellos'.</div>
+  
+</div>
+
+<div class="problem" data-diff="1" id="p11">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P11 &nbsp; <span class="diff-stars">⭐</span></span>
+    <span class="target-badge">🎯 Probable examen</span>
+  </div>
+  <div class="compound-name">Methyl ethanoate</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="COC(=O)C" data-id="mol_p11"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p11_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p11_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p11_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p11_exp">
+    <p><strong>¿Qué datos tengo?</strong> C=O unido a un oxígeno que a su vez está unido a otro carbono.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Ester).</p>
+  </div>
+  <div class="toggle-content" id="p11_sol">
+    <div class="step">① Localiza el C=O.</div><div class="step">② Verifica que el oxígeno adyacente está unido a OTRO carbono (no a H).</div><div class="step">③ C(=O)-O-C = éster.</div>
+  </div>
+  <div class="toggle-content" id="p11_ans">
+    <div class="answer-box">✅ Respuesta final: Ester (éster)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: El éster se nombra como 'alquilo + -oato': primero el grupo alquilo del alcohol, luego el ácido con sufijo -oato.</div>
+  <div class="error-box">⚠️ <strong>Error común:</strong> Confundir éster con ácido carboxílico porque ambos tienen C=O y O cerca.</div>
+</div>
+
+<div class="problem" data-diff="1" id="p12">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P12 &nbsp; <span class="diff-stars">⭐</span></span>
+    <span class="target-badge">🎯 Probable examen</span>
+  </div>
+  <div class="compound-name">Ethanamide</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CC(=O)N" data-id="mol_p12"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p12_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p12_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p12_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p12_exp">
+    <p><strong>¿Qué datos tengo?</strong> C=O unido directamente a un átomo de nitrógeno.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Amide).</p>
+  </div>
+  <div class="toggle-content" id="p12_sol">
+    <div class="step">① Localiza el C=O.</div><div class="step">② Verifica que está unido a un N (no a O ni a halógeno).</div><div class="step">③ C(=O)-N = amida.</div>
+  </div>
+  <div class="toggle-content" id="p12_ans">
+    <div class="answer-box">✅ Respuesta final: Amide (amida)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: La amida es carbonilo + nitrógeno en el mismo carbono; muy común en proteínas (enlace peptídico).</div>
+  
+</div>
+
+<div class="problem" data-diff="1" id="p13">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P13 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Ethanoyl chloride</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CC(=O)Cl" data-id="mol_p13"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p13_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p13_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p13_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p13_exp">
+    <p><strong>¿Qué datos tengo?</strong> C=O unido directamente a un halógeno.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Acyl halide).</p>
+  </div>
+  <div class="toggle-content" id="p13_sol">
+    <div class="step">① Localiza el C=O.</div><div class="step">② Verifica que está unido a un halógeno (Cl en este caso).</div><div class="step">③ C(=O)-X = haluro de acilo.</div>
+  </div>
+  <div class="toggle-content" id="p13_ans">
+    <div class="answer-box">✅ Respuesta final: Acyl halide (haluro de acilo)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: El haluro de acilo es de los grupos carbonilo más reactivos — se usa para fabricar ésteres y amidas en laboratorio.</div>
+  
+</div>
+
+<div class="problem" data-diff="1" id="p14">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P14 &nbsp; <span class="diff-stars">⭐</span></span>
+    <span class="target-badge">🎯 Probable examen</span>
+  </div>
+  <div class="compound-name">Propan-1-amine</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CCCN" data-id="mol_p14"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p14_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p14_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p14_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p14_exp">
+    <p><strong>¿Qué datos tengo?</strong> Hay un átomo de nitrógeno unido solo a carbono(s) e hidrógeno(s), sin C=O cerca.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Amine).</p>
+  </div>
+  <div class="toggle-content" id="p14_sol">
+    <div class="step">① Localiza el N.</div><div class="step">② Verifica que NO está unido a un carbonilo (C=O) — si lo estuviera, sería amida, no amina.</div><div class="step">③ N libre unido a cadena de carbono = amina.</div>
+  </div>
+  <div class="toggle-content" id="p14_ans">
+    <div class="answer-box">✅ Respuesta final: Amine (amina)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: Diferencia clave: amina = N sin carbonilo cerca; amida = N pegado a C=O.</div>
+  <div class="error-box">⚠️ <strong>Error común:</strong> Confundir amina con amida por ambas tener nitrógeno.</div>
+</div>
+
+<div class="problem" data-diff="1" id="p15">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P15 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Propanenitrile</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CCC#N" data-id="mol_p15"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p15_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p15_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p15_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p15_exp">
+    <p><strong>¿Qué datos tengo?</strong> Triple enlace entre carbono y nitrógeno.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Nitrile).</p>
+  </div>
+  <div class="toggle-content" id="p15_sol">
+    <div class="step">① Localiza el triple enlace.</div><div class="step">② Verifica que conecta un carbono con un nitrógeno (C≡N), no dos carbonos.</div><div class="step">③ C≡N = nitrilo.</div>
+  </div>
+  <div class="toggle-content" id="p15_ans">
+    <div class="answer-box">✅ Respuesta final: Nitrile (nitrilo)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: Cuenta los enlaces Y revisa los átomos: alquino es C≡C, nitrilo es C≡N.</div>
+  
+</div>
+
+<div class="problem" data-diff="1" id="p16">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P16 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Propanimine</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CCC=N" data-id="mol_p16"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p16_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p16_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p16_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p16_exp">
+    <p><strong>¿Qué datos tengo?</strong> Doble enlace entre carbono y nitrógeno.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Imine).</p>
+  </div>
+  <div class="toggle-content" id="p16_sol">
+    <div class="step">① Localiza el doble enlace.</div><div class="step">② Verifica que conecta carbono con nitrógeno (C=N), no dos carbonos.</div><div class="step">③ C=N = imina.</div>
+  </div>
+  <div class="toggle-content" id="p16_ans">
+    <div class="answer-box">✅ Respuesta final: Imine (imina)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: La imina (C=N) es al nitrógeno lo que la cetona/aldehído (C=O) es al oxígeno.</div>
+  <div class="error-box">⚠️ <strong>Error común:</strong> Confundir imina con nitrilo por ambos tener N — cuenta las líneas del enlace.</div>
+</div>
+
+<div class="problem" data-diff="1" id="p17">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P17 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Ethyl isocyanate</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CCN=C=O" data-id="mol_p17"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p17_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p17_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p17_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p17_exp">
+    <p><strong>¿Qué datos tengo?</strong> Grupo N=C=O consecutivo (dos dobles enlaces acumulados).</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Isocyanate).</p>
+  </div>
+  <div class="toggle-content" id="p17_sol">
+    <div class="step">① Localiza la secuencia N=C=O.</div><div class="step">② Es un grupo lineal de tres átomos con dobles enlaces acumulados (como el CO2 pero con N).</div><div class="step">③ N=C=O = isocianato.</div>
+  </div>
+  <div class="toggle-content" id="p17_ans">
+    <div class="answer-box">✅ Respuesta final: Isocyanate (isocianato)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: El isocianato es reconocible por su secuencia lineal N=C=O — muy usado en la fabricación de poliuretanos.</div>
+  
+</div>
+
+<div class="problem" data-diff="1" id="p18">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P18 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Azoethane</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CC/N=N/CC" data-id="mol_p18"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p18_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p18_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p18_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p18_exp">
+    <p><strong>¿Qué datos tengo?</strong> Dos nitrógenos unidos entre sí por un doble enlace.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Azo compound).</p>
+  </div>
+  <div class="toggle-content" id="p18_sol">
+    <div class="step">① Localiza el enlace N=N.</div><div class="step">② Verifica que ambos nitrógenos están conectados a carbono en sus otros extremos.</div><div class="step">③ R-N=N-R = compuesto azo.</div>
+  </div>
+  <div class="toggle-content" id="p18_ans">
+    <div class="answer-box">✅ Respuesta final: Azo compound (compuesto azo)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: El grupo azo (N=N) es la base de muchos colorantes industriales por su color intenso.</div>
+  
+</div>
+
+<div class="problem" data-diff="1" id="p19">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P19 &nbsp; <span class="diff-stars">⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Ethanethiol</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CCS" data-id="mol_p19"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p19_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p19_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p19_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p19_exp">
+    <p><strong>¿Qué datos tengo?</strong> Azufre unido a carbono e hidrógeno (S-H).</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Thiol).</p>
+  </div>
+  <div class="toggle-content" id="p19_sol">
+    <div class="step">① Localiza el azufre (S).</div><div class="step">② Verifica que tiene un hidrógeno unido (S-H), igual que el alcohol pero con S en vez de O.</div><div class="step">③ C-S-H = tiol.</div>
+  </div>
+  <div class="toggle-content" id="p19_ans">
+    <div class="answer-box">✅ Respuesta final: Thiol (tiol)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: El tiol es el 'primo del alcohol' con azufre en vez de oxígeno — responsable del olor característico del gas natural odorizado.</div>
+  
+</div>
+
+<div class="problem" data-diff="1" id="p20">
+  <div class="problem-head diff-1">
+    <span class="problem-num">Problema P20 &nbsp; <span class="diff-stars">⭐</span></span>
+    <span class="target-badge">🎯 Probable examen</span>
+  </div>
+  <div class="compound-name">Toluene (methylbenzene)</div>
+  <div class="statement">¿Qué grupo funcional está presente?</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="Cc1ccccc1" data-id="mol_p20"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p20_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p20_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p20_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p20_exp">
+    <p><strong>¿Qué datos tengo?</strong> Anillo de 6 carbonos con enlaces alternos (aromaticidad).</p>
+    <p><strong>¿Qué me piden?</strong> Identificar el grupo funcional presente.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Reconocimiento de patrón atómico (Arene).</p>
+  </div>
+  <div class="toggle-content" id="p20_sol">
+    <div class="step">① Localiza el anillo de 6 carbonos.</div><div class="step">② Verifica los enlaces alternos dobles/simples (representación de aromaticidad).</div><div class="step">③ Anillo aromático de 6 carbonos = areno (derivado del benceno).</div>
+  </div>
+  <div class="toggle-content" id="p20_ans">
+    <div class="answer-box">✅ Respuesta final: Arene (areno)</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: Todo derivado del benceno (anillo aromático de 6C) se clasifica como areno, sin importar qué más tenga pegado.</div>
+  
+</div>
+
+<h2 id="intermedios">6. Práctica progresiva — Nivel intermedio ⭐⭐ (3-4 grupos funcionales)</h2>
+<p style="font-size:0.9rem">Objetivo: identifica TODOS los grupos funcionales combinados en una misma molécula. Escanea la cadena de un extremo al otro.</p>
+
+
+<div class="problem" data-diff="2" id="p21">
+  <div class="problem-head diff-2">
+    <span class="problem-num">Problema P21 &nbsp; <span class="diff-stars">⭐⭐</span></span>
+    <span class="target-badge">🎯 Probable examen</span>
+  </div>
+  <div class="compound-name">4-chlorobutan-1-ol</div>
+  <div class="statement">Identifica <strong>todos</strong> los grupos funcionales presentes en esta molécula.</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="OCCCCCl" data-id="mol_p21"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p21_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p21_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p21_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p21_exp">
+    <p><strong>¿Qué datos tengo?</strong> Hay un -OH en un extremo y un -Cl en el otro extremo de la cadena.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar TODOS los grupos funcionales, uno por uno.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Escaneo sistemático de la cadena principal, extremo a extremo.</p>
+  </div>
+  <div class="toggle-content" id="p21_sol">
+    <div class="step">① Localiza el oxígeno en el carbono 1: tiene un H → alcohol.</div><div class="step">② Localiza el cloro en el carbono 4: unido a carbono sp3 → haloalcano.</div><div class="step">③ Total: 2 grupos funcionales, en extremos opuestos de la cadena.</div>
+  </div>
+  <div class="toggle-content" id="p21_ans">
+    <div class="answer-box">✅ Respuesta final: Alcohol, Haloalkane</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: Cuando hay grupos en extremos opuestos, revisa cada punta de la cadena por separado.</div>
+  
+</div>
+
+<div class="problem" data-diff="2" id="p22">
+  <div class="problem-head diff-2">
+    <span class="problem-num">Problema P22 &nbsp; <span class="diff-stars">⭐⭐</span></span>
+    
+  </div>
+  <div class="compound-name">3-aminopropanoic acid</div>
+  <div class="statement">Identifica <strong>todos</strong> los grupos funcionales presentes en esta molécula.</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="NCCC(=O)O" data-id="mol_p22"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p22_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p22_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p22_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p22_exp">
+    <p><strong>¿Qué datos tengo?</strong> Hay un -NH2 en un extremo y un -COOH en el otro.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar TODOS los grupos funcionales, uno por uno.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Escaneo sistemático de la cadena principal, extremo a extremo.</p>
+  </div>
+  <div class="toggle-content" id="p22_sol">
+    <div class="step">① Localiza el nitrógeno: NH2 libre (sin carbonilo cerca) → amina.</div><div class="step">② Localiza el carbono terminal: tiene C=O y O-H juntos → ácido carboxílico.</div><div class="step">③ Este tipo de molécula (amina + ácido) es la estructura base de los aminoácidos.</div>
+  </div>
+  <div class="toggle-content" id="p22_ans">
+    <div class="answer-box">✅ Respuesta final: Amine, Carboxylic acid</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: Amina + ácido carboxílico en la misma molécula = estructura tipo aminoácido.</div>
+  
+</div>
+
+<div class="problem" data-diff="2" id="p23">
+  <div class="problem-head diff-2">
+    <span class="problem-num">Problema P23 &nbsp; <span class="diff-stars">⭐⭐</span></span>
+    <span class="target-badge">🎯 Probable examen</span>
+  </div>
+  <div class="compound-name">methyl 4-oxopentanoate</div>
+  <div class="statement">Identifica <strong>todos</strong> los grupos funcionales presentes en esta molécula.</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="COC(=O)CCC(=O)C" data-id="mol_p23"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p23_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p23_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p23_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p23_exp">
+    <p><strong>¿Qué datos tengo?</strong> Dos carbonilos distintos: uno con O-C a un lado (éster) y otro flanqueado solo por carbonos (cetona).</p>
+    <p><strong>¿Qué me piden?</strong> Identificar TODOS los grupos funcionales, uno por uno.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Escaneo sistemático de la cadena principal, extremo a extremo.</p>
+  </div>
+  <div class="toggle-content" id="p23_sol">
+    <div class="step">① Localiza el primer C=O: está unido a O-CH3 → ese O va a otro carbono → éster.</div><div class="step">② Localiza el segundo C=O (al otro extremo): está flanqueado por carbonos a ambos lados → cetona.</div><div class="step">③ Nombre compuesto: 'oxo-' indica la cetona como sustituyente, '-oate' indica el éster como grupo principal.</div>
+  </div>
+  <div class="toggle-content" id="p23_ans">
+    <div class="answer-box">✅ Respuesta final: Ester, Ketone</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: Cuando hay dos carbonilos, revisa CADA UNO por separado con el árbol de decisión del carbonilo.</div>
+  <div class="error-box">⚠️ <strong>Error común:</strong> Asumir que ambos carbonilos son del mismo tipo sin revisar cada uno individualmente.</div>
+</div>
+
+<div class="problem" data-diff="2" id="p24">
+  <div class="problem-head diff-2">
+    <span class="problem-num">Problema P24 &nbsp; <span class="diff-stars">⭐⭐</span></span>
+    
+  </div>
+  <div class="compound-name">2-aminoethyl ethanoate</div>
+  <div class="statement">Identifica <strong>todos</strong> los grupos funcionales presentes en esta molécula.</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="NCCOC(=O)C" data-id="mol_p24"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p24_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p24_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p24_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p24_exp">
+    <p><strong>¿Qué datos tengo?</strong> Un -NH2 libre y un grupo C(=O)-O-C en la misma cadena.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar TODOS los grupos funcionales, uno por uno.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Escaneo sistemático de la cadena principal, extremo a extremo.</p>
+  </div>
+  <div class="toggle-content" id="p24_sol">
+    <div class="step">① Localiza el N: libre, sin carbonilo adyacente → amina.</div><div class="step">② Localiza el C=O: su oxígeno vecino está unido a otro carbono → éster.</div><div class="step">③ Ambos grupos coexisten sin interferir entre sí.</div>
+  </div>
+  <div class="toggle-content" id="p24_ans">
+    <div class="answer-box">✅ Respuesta final: Amine, Ester</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: Los grupos funcionales se identifican de forma independiente, aunque estén en la misma cadena.</div>
+  
+</div>
+
+<div class="problem" data-diff="2" id="p25">
+  <div class="problem-head diff-2">
+    <span class="problem-num">Problema P25 &nbsp; <span class="diff-stars">⭐⭐</span></span>
+    <span class="target-badge">🎯 Probable examen</span>
+  </div>
+  <div class="compound-name">4-aminobenzoic acid</div>
+  <div class="statement">Identifica <strong>todos</strong> los grupos funcionales presentes en esta molécula.</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="Nc1ccc(cc1)C(=O)O" data-id="mol_p25"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p25_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p25_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p25_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p25_exp">
+    <p><strong>¿Qué datos tengo?</strong> Anillo aromático con -NH2 en una posición y -COOH en otra.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar TODOS los grupos funcionales, uno por uno.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Escaneo sistemático de la cadena principal, extremo a extremo.</p>
+  </div>
+  <div class="toggle-content" id="p25_sol">
+    <div class="step">① Localiza el anillo de 6 carbonos con enlaces alternos → areno.</div><div class="step">② Localiza el N unido al anillo, sin carbonilo cerca → amina (amina aromática).</div><div class="step">③ Localiza el C=O con O-H en el mismo carbono, unido al anillo → ácido carboxílico.</div>
+  </div>
+  <div class="toggle-content" id="p25_ans">
+    <div class="answer-box">✅ Respuesta final: Amine, Arene, Carboxylic acid</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: Cuando un grupo funcional está pegado directamente al anillo aromático, sigue contando igual (amina aromática, ácido aromático, etc).</div>
+  
+</div>
+
+<div class="problem" data-diff="2" id="p26">
+  <div class="problem-head diff-2">
+    <span class="problem-num">Problema P26 &nbsp; <span class="diff-stars">⭐⭐</span></span>
+    
+  </div>
+  <div class="compound-name">2-chloroethyl propanoate</div>
+  <div class="statement">Identifica <strong>todos</strong> los grupos funcionales presentes en esta molécula.</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CCC(=O)OCCCl" data-id="mol_p26"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p26_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p26_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p26_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p26_exp">
+    <p><strong>¿Qué datos tengo?</strong> Un grupo éster central y un cloro en el extremo de la cadena del alcohol.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar TODOS los grupos funcionales, uno por uno.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Escaneo sistemático de la cadena principal, extremo a extremo.</p>
+  </div>
+  <div class="toggle-content" id="p26_sol">
+    <div class="step">① Localiza el C=O: su O vecino está unido a otro carbono → éster.</div><div class="step">② Sigue la cadena del lado del oxígeno del éster hasta encontrar el Cl en el extremo → haloalcano.</div><div class="step">③ El haloalcano está en la parte 'alcohólica' del éster, no en la parte del ácido.</div>
+  </div>
+  <div class="toggle-content" id="p26_ans">
+    <div class="answer-box">✅ Respuesta final: Ester, Haloalkane</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: En un éster, revisa ambos lados de la molécula por separado: el lado del ácido y el lado del alcohol pueden tener grupos adicionales.</div>
+  
+</div>
+
+<div class="problem" data-diff="2" id="p27">
+  <div class="problem-head diff-2">
+    <span class="problem-num">Problema P27 &nbsp; <span class="diff-stars">⭐⭐</span></span>
+    
+  </div>
+  <div class="compound-name">3-hydroxybutanenitrile</div>
+  <div class="statement">Identifica <strong>todos</strong> los grupos funcionales presentes en esta molécula.</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="CC(O)CC#N" data-id="mol_p27"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p27_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p27_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p27_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p27_exp">
+    <p><strong>¿Qué datos tengo?</strong> Un -OH en la cadena y un triple enlace C≡N en el extremo.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar TODOS los grupos funcionales, uno por uno.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Escaneo sistemático de la cadena principal, extremo a extremo.</p>
+  </div>
+  <div class="toggle-content" id="p27_sol">
+    <div class="step">① Localiza el oxígeno con H → alcohol.</div><div class="step">② Localiza el triple enlace hacia nitrógeno (C≡N) → nitrilo.</div><div class="step">③ Ambos grupos no interactúan entre sí, se nombran de forma independiente.</div>
+  </div>
+  <div class="toggle-content" id="p27_ans">
+    <div class="answer-box">✅ Respuesta final: Alcohol, Nitrile</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: El grupo nitrilo casi siempre está en el extremo de la cadena, igual que el aldehído.</div>
+  
+</div>
+
+<div class="problem" data-diff="2" id="p28">
+  <div class="problem-head diff-2">
+    <span class="problem-num">Problema P28 &nbsp; <span class="diff-stars">⭐⭐</span></span>
+    
+  </div>
+  <div class="compound-name">oxirane-2-carbaldehyde</div>
+  <div class="statement">Identifica <strong>todos</strong> los grupos funcionales presentes en esta molécula.</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="O=CC1CO1" data-id="mol_p28"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p28_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p28_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p28_ans', this)">✅ Ver respuesta ▸</button>
+  </div>
+  <div class="toggle-content" id="p28_exp">
+    <p><strong>¿Qué datos tengo?</strong> Un anillo de 3 miembros con oxígeno (epóxido) unido a un grupo C=O terminal (aldehído).</p>
+    <p><strong>¿Qué me piden?</strong> Identificar TODOS los grupos funcionales, uno por uno.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Escaneo sistemático de la cadena principal, extremo a extremo.</p>
+  </div>
+  <div class="toggle-content" id="p28_sol">
+    <div class="step">① Localiza el anillo de 3 átomos con O → epóxido.</div><div class="step">② Localiza el C=O fuera del anillo, en posición terminal → aldehído.</div><div class="step">③ Es una molécula pequeña pero con dos grupos funcionales distintos y bien diferenciados.</div>
+  </div>
+  <div class="toggle-content" id="p28_ans">
+    <div class="answer-box">✅ Respuesta final: Epoxide, Aldehyde</div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: El epóxido casi siempre aparece como anillo pequeño 'colgado' de la cadena principal, no como parte de la cadena larga.</div>
+  
+</div>
+
+<h2 id="avanzados">7. Práctica progresiva — Nivel avanzado ⭐⭐⭐ (5-7 grupos funcionales)</h2>
+<p style="font-size:0.9rem">Objetivo: moléculas densas, similares en escala a lo que tu profesor puede pedir en el taller.</p>
+
+
+<div class="problem" data-diff="3" id="p29">
+  <div class="problem-head diff-3">
+    <span class="problem-num">Problema P29 &nbsp; <span class="diff-stars">⭐⭐⭐</span></span>
+    <span class="target-badge">🎯 Probable examen</span>
+  </div>
+  <div class="compound-name">Compuesto A · Fórmula: C13H12ClNO4</div>
+  <div class="statement">Identifica <strong>todos</strong> los grupos funcionales presentes en esta molécula.</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="N#CCC(=O)c1ccc(cc1)C(=O)OCC(O)CCl" data-id="mol_p29"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p29_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p29_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p29_ans', this)">✅ Ver respuesta ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p29_iupac', this)">🏷️ Ver nombre IUPAC ▸</button>
+  </div>
+  <div class="toggle-content" id="p29_exp">
+    <p><strong>¿Qué datos tengo?</strong> Molécula con 6 grupos funcionales distintos distribuidos en una cadena larga con anillo aromático central.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar TODOS los grupos funcionales, uno por uno.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Escaneo sistemático de la cadena principal, extremo a extremo.</p>
+  </div>
+  <div class="toggle-content" id="p29_sol">
+    <div class="step">① Extremo izquierdo: C≡N → nitrilo.</div><div class="step">② Siguiente carbono con C=O flanqueado por carbonos (CH2 y anillo) → cetona.</div><div class="step">③ Anillo de 6 carbonos con enlaces alternos → areno.</div><div class="step">④ Del otro lado del anillo, C=O con O unido a otro carbono → éster.</div><div class="step">⑤ Siguiendo la cadena del lado alcohólico del éster: -OH → alcohol.</div><div class="step">⑥ Al final de esa misma cadena: -Cl → haloalcano.</div><div class="step">⑦ Total: 6 grupos funcionales verificados uno por uno.</div>
+  </div>
+  <div class="toggle-content" id="p29_ans">
+    <div class="answer-box">✅ Respuesta final: Nitrile, Ketone, Arene, Ester, Alcohol, Haloalkane</div>
+  </div>
+  <div class="toggle-content" id="p29_iupac">
+    <div class="rule-box" style="font-size:0.85rem;">
+      <strong>Grupo principal (mayor prioridad):</strong> éster → sufijo "-oate".<br>
+      <strong>Cadena del ácido:</strong> anillo aromático con C(=O)-O- en posición 1 y el grupo cianoacetilo en posición 4 → <em>4-(2-cyanoacetyl)benzoate</em>.<br>
+      <strong>Cadena del alcohol:</strong> 3 carbonos con Cl en C3 y OH en C2 → <em>3-chloro-2-hydroxypropyl</em> (orden alfabético: chloro antes que hydroxy).
+    </div>
+    <div class="answer-box">🏷️ Nombre IUPAC: <strong>3-chloro-2-hydroxypropyl 4-(2-cyanoacetyl)benzoate</strong></div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: En moléculas grandes, recorre la cadena de un extremo al otro SIN saltarte segmentos — cada carbono es candidato a tener su propio grupo.</div>
+  <div class="error-box">⚠️ <strong>Error común:</strong> Saltarse el escaneo del anillo aromático por estar 'en medio' de la molécula.</div>
+</div>
+
+<div class="problem" data-diff="3" id="p30">
+  <div class="problem-head diff-3">
+    <span class="problem-num">Problema P30 &nbsp; <span class="diff-stars">⭐⭐⭐</span></span>
+    
+  </div>
+  <div class="compound-name">Compuesto B · Fórmula: C10H11NO3S</div>
+  <div class="statement">Identifica <strong>todos</strong> los grupos funcionales presentes en esta molécula.</div>
+  <div class="mol-svg-box"><div class="molbox" data-smiles="OC(=O)CC(=O)Nc1ccc(cc1)SC" data-id="mol_p30"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('p30_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('p30_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p30_ans', this)">✅ Ver respuesta ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('p30_iupac', this)">🏷️ Ver nombre IUPAC ▸</button>
+  </div>
+  <div class="toggle-content" id="p30_exp">
+    <p><strong>¿Qué datos tengo?</strong> Molécula con ácido, cetona intermedia, amida hacia un anillo aromático con azufre.</p>
+    <p><strong>¿Qué me piden?</strong> Identificar TODOS los grupos funcionales, uno por uno.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Escaneo sistemático de la cadena principal, extremo a extremo.</p>
+  </div>
+  <div class="toggle-content" id="p30_sol">
+    <div class="step">① Extremo izquierdo: C(=O)-OH → ácido carboxílico.</div><div class="step">② Carbono central: C=O flanqueado por carbonos → cetona.</div><div class="step">③ Siguiente carbonilo: C=O unido a N → amida.</div><div class="step">④ El N de la amida se conecta a un anillo aromático → areno con amida (anilida).</div><div class="step">⑤ En el otro lado del anillo: átomo de S unido a carbono e metilo (no H) → nota: esto es un tioéter, NO un tiol puro (revisa si tiene H sobre el S).</div>
+  </div>
+  <div class="toggle-content" id="p30_ans">
+    <div class="answer-box">✅ Respuesta final: Carboxylic acid, Ketone, Amide, Arene, Thiol-like (thioether)</div>
+  </div>
+  <div class="toggle-content" id="p30_iupac">
+    <div class="rule-box" style="font-size:0.85rem;">
+      <strong>Grupo principal (mayor prioridad):</strong> ácido carboxílico → sufijo "-oic acid".<br>
+      <strong>Cadena principal:</strong> 3 carbonos (HOOC-CH2-C(=O)-) → propanoic acid, con un oxo (cetona) en C3.<br>
+      <strong>Sustituyente en N:</strong> anillo aromático con -S-CH3 en posición 4 → "[4-(methylsulfanyl)phenyl]amino" pegado al C3 vía el nitrógeno de la amida.
+    </div>
+    <div class="answer-box">🏷️ Nombre IUPAC: <strong>3-oxo-3-{[4-(methylsulfanyl)phenyl]amino}propanoic acid</strong></div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: ¡Cuidado! S-CH3 (tioéter, sin H) es distinto de S-H (tiol). Verifica siempre si hay H libre sobre el heteroátomo.</div>
+  <div class="error-box">⚠️ <strong>Error común:</strong> Etiquetar cualquier azufre como 'tiol' sin verificar si tiene H libre — este caso es en realidad un tioéter (grupo relacionado pero distinto).</div>
+</div>
+
+<!-- ═══════════════ SÚPER-MOLÉCULA FINAL ═══════════════ -->
+<h2 id="supermolecula">8. El ejercicio real del taller 🎯 — Súper-moléculas (10-12 grupos funcionales)</h2>
+<div class="read-first" style="background:var(--amber-bg); border-color:var(--amber-border);">
+  <strong>Esto es lo que tu profesor va a poner en el taller.</strong> Tres moléculas con 10+ grupos funcionales cada una — todas <strong>verificadas químicamente</strong> con detección de patrones (no aproximadas). Practica las tres antes del taller: cada una tiene una distribución distinta de grupos, así entrenas el método en vez de memorizar una sola estructura.
+</div>
+
+<h3 style="margin-top:1.6rem;">Súper-molécula 1 de 3 — 11 grupos funcionales</h3>
+
+<div class="problem" data-diff="3" id="super" style="border:2px solid var(--red);">
+  <div class="problem-head diff-3">
+    <span class="problem-num">SÚPER-MOLÉCULA &nbsp; <span class="diff-stars">⭐⭐⭐⭐</span></span>
+    <span class="target-badge">🎯 Formato real de examen</span>
+  </div>
+  <div class="compound-name">Compuesto C · Fórmula: C21H26ClN3O6S</div>
+  <div class="statement">Identifica <strong>los 11 grupos funcionales</strong> presentes en esta molécula, en el orden en que aparecen a lo largo de la cadena principal.</div>
+  <div class="mol-svg-box mol-xl"><div class="molbox" data-smiles="N#CCC(=O)c1ccc(cc1)C(=O)NC(CS)C(=O)OCC(O)COC(CCl)C=CCN" data-id="mol_super"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('super_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('super_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('super_ans', this)">✅ Ver respuesta ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('super_iupac', this)">🏷️ Ver nombre IUPAC ▸</button>
+  </div>
+  <div class="toggle-content" id="super_exp">
+    <p><strong>¿Qué datos tengo?</strong> Una cadena larga con un anillo aromático central y múltiples ramificaciones a ambos lados.</p>
+    <p><strong>¿Qué me piden?</strong> Los 11 grupos funcionales, identificados uno por uno, sin omitir ninguno.</p>
+    <p><strong>¿Qué concepto aplica?</strong> El mismo escaneo sistemático de niveles anteriores, pero con más segmentos: divide mentalmente la molécula en "zona izquierda del anillo" y "zona derecha del anillo".</p>
+  </div>
+  <div class="toggle-content" id="super_sol">
+    <div class="step">① <strong>Extremo izquierdo:</strong> C≡N → <strong>Nitrile</strong></div>
+    <div class="step">② Siguiente carbono: C=O flanqueado por carbonos (CH2 y anillo) → <strong>Ketone</strong></div>
+    <div class="step">③ Anillo de 6 carbonos con enlaces alternos → <strong>Arene</strong></div>
+    <div class="step">④ Al otro lado del anillo: C=O unido a N → <strong>Amide</strong></div>
+    <div class="step">⑤ Siguiendo desde el N de la amida: rama con S-H libre → <strong>Thiol</strong></div>
+    <div class="step">⑥ Continuando la cadena principal: C=O con O unido a otro carbono → <strong>Ester</strong></div>
+    <div class="step">⑦ Siguiente carbono: O-H libre → <strong>Alcohol</strong></div>
+    <div class="step">⑧ Siguiente segmento: O entre dos carbonos, sin H → <strong>Ether</strong></div>
+    <div class="step">⑨ Rama lateral: Cl unido a carbono sp3 → <strong>Haloalkane</strong></div>
+    <div class="step">⑩ Continuando la cadena: doble enlace C=C → <strong>Alkene</strong></div>
+    <div class="step">⑪ Extremo final: N libre sin carbonilo cerca → <strong>Amine</strong></div>
+  </div>
+  <div class="toggle-content" id="super_ans">
+    <div class="answer-box">✅ Respuesta final (11 grupos): Nitrile · Ketone · Arene · Amide · Thiol · Ester · Alcohol · Ether · Haloalkane · Alkene · Amine</div>
+  </div>
+  <div class="toggle-content" id="super_iupac">
+    <div class="rule-box" style="font-size:0.85rem;">
+      <strong>Grupo principal:</strong> éster (mayor prioridad presente) → sufijo "-oate".<br>
+      <strong>Lado del "ácido" del éster:</strong> un carbono con -NH-C(=O)-[anillo con cianoacetilo] y -CH2SH colgando → se nombra como sustituyente complejo entre corchetes.<br>
+      <strong>Lado del "alcohol" del éster:</strong> cadena de 3 carbonos con -OH en C2, conectada por éter a una cadena con Cl, alqueno y amina terminal.
+    </div>
+    <div class="answer-box">🏷️ Nombre IUPAC (simplificado, nivel 12vo grado): <strong>3-{[6-amino-1-(chloromethyl)hex-3-en-1-yl]oxy}-2-hydroxypropyl 2-{[4-(2-cyanoacetyl)phenyl]carbonylamino}-3-sulfanylpropanoate</strong>
+    </div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: una molécula "gigante" no es más difícil que las pequeñas — es solo más pasos del MISMO método. El anillo aromático suele ser tu punto de referencia central para dividir la molécula en dos mitades.</div>
+  <div class="error-box">⚠️ Error común: intentar leer toda la molécula de un vistazo en vez de recorrerla segmento por segmento. En el taller, dibuja marcas (✓) sobre cada grupo que ya identificaste para no perderte ni repetir.</div>
+</div>
+
+<h3 style="margin-top:1.8rem;">Súper-molécula 2 de 3 — 12 grupos funcionales</h3>
+<div class="problem" data-diff="3" id="super2" style="border:2px solid var(--red);">
+  <div class="problem-head diff-3">
+    <span class="problem-num">SÚPER-MOLÉCULA 2 &nbsp; <span class="diff-stars">⭐⭐⭐⭐</span></span>
+    <span class="target-badge">🎯 Formato real de examen</span>
+  </div>
+  <div class="compound-name">Compuesto D · Fórmula: C23H23ClN2O7S</div>
+  <div class="statement">Identifica <strong>los 12 grupos funcionales</strong> presentes en esta molécula, en el orden en que aparecen a lo largo de la cadena principal.</div>
+  <div class="mol-svg-box mol-xl"><div class="molbox" data-smiles="C#CC(=O)c1ccc(cc1)C(=O)OCC(O)COC1(CC(=O)N(CCCl)C(CS)=CC#N)CO1" data-id="mol_super2"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('super2_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('super2_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('super2_ans', this)">✅ Ver respuesta ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('super2_iupac', this)">🏷️ Ver nombre IUPAC ▸</button>
+  </div>
+  <div class="toggle-content" id="super2_exp">
+    <p><strong>¿Qué datos tengo?</strong> Una cadena principal con un anillo aromático, y una ramificación completa colgando de un carbono cuaternario que forma parte de un anillo epóxido.</p>
+    <p><strong>¿Qué me piden?</strong> Los 12 grupos funcionales, incluyendo los que están en la rama lateral (no solo en la cadena principal).</p>
+    <p><strong>¿Qué concepto aplica?</strong> Escaneo por "troncos": primero la cadena principal de izquierda a derecha, luego cualquier rama que salga de un carbono cuaternario o de un anillo — no la ignores solo porque no está en línea recta.</p>
+  </div>
+  <div class="toggle-content" id="super2_sol">
+    <div class="step">① <strong>Extremo izquierdo:</strong> triple enlace C≡C → <strong>Alkyne</strong></div>
+    <div class="step">② Siguiente carbono: C=O flanqueado por carbonos → <strong>Ketone</strong></div>
+    <div class="step">③ Anillo de 6 carbonos con enlaces alternos → <strong>Arene</strong></div>
+    <div class="step">④ Al otro lado del anillo: C=O con O unido a otro carbono → <strong>Ester</strong></div>
+    <div class="step">⑤ Siguiente carbono: O-H libre → <strong>Alcohol</strong></div>
+    <div class="step">⑥ Siguiente segmento: O entre dos carbonos, sin H → <strong>Ether</strong></div>
+    <div class="step">⑦ Ese oxígeno conecta a un carbono cuaternario que forma parte de un anillo de 3 miembros con O → <strong>Epoxide</strong></div>
+    <div class="step">⑧ Del mismo carbono cuaternario sale una rama lateral: sigue esa rama → C=O unido a N → <strong>Amide</strong></div>
+    <div class="step">⑨ Del nitrógeno de la amida sale una cadena con Cl en el extremo → <strong>Haloalkane</strong></div>
+    <div class="step">⑩ El otro sustituyente del nitrógeno tiene un doble enlace C=C → <strong>Alkene</strong></div>
+    <div class="step">⑪ Sobre ese mismo carbono del alqueno cuelga un grupo S-H libre → <strong>Thiol</strong></div>
+    <div class="step">⑫ Extremo final de esa rama: triple enlace C≡N → <strong>Nitrile</strong></div>
+  </div>
+  <div class="toggle-content" id="super2_ans">
+    <div class="answer-box">✅ Respuesta final (12 grupos): Alkyne · Ketone · Arene · Ester · Alcohol · Ether · Epoxide · Amide · Haloalkane · Alkene · Thiol · Nitrile</div>
+  </div>
+  <div class="toggle-content" id="super2_iupac">
+    <div class="rule-box" style="font-size:0.85rem;">
+      <strong>Grupo principal:</strong> éster → sufijo "-oate".<br>
+      <strong>Lado del "ácido":</strong> anillo aromático con etinil-cetona en posición 4 → "4-(prop-2-ynoyl... )benzoate" simplificado a partir de la propargil-cetona.<br>
+      <strong>Lado del "alcohol":</strong> cadena con -OH, conectada por éter a un carbono espiro que forma parte del anillo epóxido y sostiene la rama con amida-tiol-nitrilo-alqueno-haloalcano.
+    </div>
+    <div class="answer-box">🏷️ Nombre IUPAC (simplificado, nivel 12vo grado): <strong>2-hydroxy-3-{[1-({[1-(2-chloroethyl)-2-cyano-1-sulfanylmethyl-vinyl]amino}carbonylmethyl)-2-oxiranyl]oxy}propyl 4-(prop-2-ynoyl)benzoate</strong>
+    </div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: cuando un carbono es "cuaternario" (4 enlaces a carbono/heteroátomos, sin H), es una señal de que probablemente sostiene una ramificación completa — no lo trates como el final de la cadena.</div>
+  <div class="error-box">⚠️ Error común: quedarte solo en la cadena principal y no seguir la rama lateral que sale del carbono del epóxido — ahí están 4 de los 12 grupos.</div>
+</div>
+
+<h3 style="margin-top:1.8rem;">Súper-molécula 3 de 3 — 12 grupos funcionales</h3>
+<div class="problem" data-diff="3" id="super3" style="border:2px solid var(--red);">
+  <div class="problem-head diff-3">
+    <span class="problem-num">SÚPER-MOLÉCULA 3 &nbsp; <span class="diff-stars">⭐⭐⭐⭐</span></span>
+    <span class="target-badge">🎯 Formato real de examen</span>
+  </div>
+  <div class="compound-name">Compuesto E · Fórmula: C31H28ClN5O5S</div>
+  <div class="statement">Identifica <strong>los 12 grupos funcionales</strong> presentes en esta molécula.</div>
+  <div class="mol-svg-box mol-xl"><div class="molbox" data-smiles="N#CC(=O)c1ccc(cc1)N=Nc2ccc(cc2)C(=O)N(CCN)c3ccc(cc3)C(CS)(Cl)COC4(CO4)C=CC=O" data-id="mol_super3"></div></div>
+  <div class="toggle-row">
+    <button class="toggle-btn explain" onclick="toggleContent('super3_exp', this)">🧠 Ver explicación ▸</button>
+    <button class="toggle-btn solve" onclick="toggleContent('super3_sol', this)">⚙️ Ver solución paso a paso ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('super3_ans', this)">✅ Ver respuesta ▸</button>
+    <button class="toggle-btn answer" onclick="toggleContent('super3_iupac', this)">🏷️ Ver nombre IUPAC ▸</button>
+  </div>
+  <div class="toggle-content" id="super3_exp">
+    <p><strong>¿Qué datos tengo?</strong> Tres anillos aromáticos: los dos primeros conectados por un puente N=N (azo), el tercero conectado por una amida. Del tercer anillo cuelga una rama densa con varios grupos más.</p>
+    <p><strong>¿Qué me piden?</strong> Los 12 grupos funcionales, tratando cada anillo aromático como un punto de referencia para dividir la molécula en 3 zonas.</p>
+    <p><strong>¿Qué concepto aplica?</strong> Divide la molécula en "zona 1" (antes del primer anillo), "zona 2" (entre los anillos, incluyendo el puente azo), y "zona 3" (después del tercer anillo, incluyendo la rama final).</p>
+  </div>
+  <div class="toggle-content" id="super3_sol">
+    <div class="step">① <strong>Extremo izquierdo (zona 1):</strong> triple enlace C≡N → <strong>Nitrile</strong></div>
+    <div class="step">② Siguiente carbono: C=O flanqueado por carbonos → <strong>Ketone</strong></div>
+    <div class="step">③ Primer anillo de 6 carbonos con enlaces alternos → <strong>Arene</strong> (anillo #1)</div>
+    <div class="step">④ Puente entre anillo 1 y anillo 2: N=N → <strong>Azo compound</strong></div>
+    <div class="step">⑤ Segundo anillo aromático → <strong>Arene</strong> (anillo #2, mismo grupo, no se cuenta doble)</div>
+    <div class="step">⑥ Después del segundo anillo: C=O unido a N → <strong>Amide</strong></div>
+    <div class="step">⑦ Rama que sale del N de la amida: cadena corta terminando en NH2 libre → <strong>Amine</strong></div>
+    <div class="step">⑧ El N de la amida también conecta al tercer anillo aromático → <strong>Arene</strong> (anillo #3, mismo grupo)</div>
+    <div class="step">⑨ Del tercer anillo sale un carbono con Cl unido → <strong>Haloalkane</strong></div>
+    <div class="step">⑩ Ese mismo carbono tiene una rama con S-H libre → <strong>Thiol</strong></div>
+    <div class="step">⑪ Continuando la cadena: O entre dos carbonos, sin H → <strong>Ether</strong>, que conecta a un anillo de 3 miembros con O → <strong>Epoxide</strong></div>
+    <div class="step">⑫ Extremo final: doble enlace C=C seguido de un C=O terminal con H → <strong>Alkene</strong> + <strong>Aldehyde</strong></div>
+  </div>
+  <div class="toggle-content" id="super3_ans">
+    <div class="answer-box">✅ Respuesta final (12 grupos): Nitrile · Ketone · Arene · Azo compound · Amide · Amine · Haloalkane · Thiol · Ether · Epoxide · Alkene · Aldehyde</div>
+  </div>
+  <div class="toggle-content" id="super3_iupac">
+    <div class="rule-box" style="font-size:0.85rem;">
+      <strong>Grupo principal:</strong> amida (mayor prioridad presente) → sufijo "-amide".<br>
+      <strong>Sustituyente en el nitrógeno de la amida:</strong> cadena corta con amina terminal (-CH2CH2NH2) y el tercer anillo aromático con la rama densa (haloalcano, tiol, éter, epóxido, alqueno, aldehído).<br>
+      <strong>Cadena principal (el "ácido" de la amida):</strong> nitrilo-cetona-anillo-azo-anillo, nombrado como sustituyente completo antes del sufijo amida.
+    </div>
+    <div class="answer-box">🏷️ Nombre IUPAC (simplificado, nivel 12vo grado): <strong>N-(2-aminoethyl)-4-{[4-(cyanoacetyl)phenyl]diazenyl}-N-(4-{1-chloro-1-[(2-oxiranylmethoxy)methyl]-2-sulfanylethyl}phenyl)benzamide</strong>
+    </div>
+  </div>
+  <div class="lesson-box">💡 Lo que aprendiste: cuando hay VARIOS anillos aromáticos, cada uno cuenta como una instancia del MISMO grupo (areno) — no los sumes como grupos distintos, pero sí identifica qué conecta a cada uno (azo, amida, etc).</div>
+  <div class="error-box">⚠️ Error común: contar "arene" tres veces como si fueran tres grupos funcionales distintos. Es un solo tipo de grupo (areno) que aparece tres veces en la molécula — cuenta tipos de grupo, no repeticiones.</div>
+</div>
+
+<!-- ═══════════════ CHEATSHEET ═══════════════ -->
+<div class="cheatsheet" id="cheatsheet">
+  <h2>📋 Cheatsheet final</h2>
+  <div class="cheat-grid">
+    <div class="cheat-block">
+      <h4>Carbonilo (todos tienen C=O)</h4>
+      Nada extra = cetona/aldehído (aldehído si está en el extremo)<br>
+      +OH = ácido · +O-C = éster · +N = amida · +halógeno = haluro de acilo · +O-C=O = anhídrido
+    </div>
+    <div class="cheat-block">
+      <h4>Oxígeno simple</h4>
+      C-O-H = alcohol · C-O-C = éter · O en anillo de 3 = epóxido
+    </div>
+    <div class="cheat-block">
+      <h4>Nitrógeno</h4>
+      N libre = amina · C≡N = nitrilo · C=N = imina · N=C=O = isocianato · N=N = azo
+    </div>
+    <div class="cheat-block">
+      <h4>Otros</h4>
+      C-X = haloalcano · S-H = tiol (¡ojo con S-C sin H = tioéter!) · anillo alterno 6C = areno
+    </div>
+    <div class="cheat-block">
+      <h4>Método de escaneo</h4>
+      1. Busca N y S primero (raros, saltan a la vista)<br>
+      2. Busca todos los C=O y aplica el árbol de decisión<br>
+      3. Revisa enlaces dobles/triples C-C restantes<br>
+      4. Marca cada grupo encontrado para no repetir
+    </div>
+    <div class="cheat-block">
+      <h4>Errores más comunes</h4>
+      Confundir imina (C=N) con nitrilo (C≡N)<br>
+      Confundir éster con ácido carboxílico<br>
+      Confundir amina con amida<br>
+      Confundir tiol con tioéter
+    </div>
+  </div>
+</div>
+
+</div><!-- end main-col -->
+
+<div class="toc-col" id="tocCol">
+  <h4>Índice del documento</h4>
+  <ul id="tocList">
+    <li><a href="#concepto">1. Concepto central</a></li>
+    <li><a href="#baseclave">2. Base clave (21 grupos)</a></li>
+    <li><a href="#tips">3. Tips y estrategias</a></li>
+    <li><a href="#nomenclatura">4. Nomenclatura IUPAC</a></li>
+    <li><a href="#basicos">5. Básicos ⭐ (20)</a></li>
+    <li><a href="#intermedios">6. Intermedios ⭐⭐ (8)</a></li>
+    <li><a href="#avanzados">7. Avanzados ⭐⭐⭐ (2)</a></li>
+    <li><a href="#supermolecula">8. 🎯 Súper-moléculas (3)</a></li>
+    <li><a href="#cheatsheet">Cheatsheet final</a></li>
+  </ul>
+</div>
+
+</div><!-- end layout -->
+</div><!-- end wrap -->
+
+<!-- ═══════════════ MINIMAPA (Capa 3) ═══════════════ -->
+<button id="minimap-toggle" onclick="toggleMinimap()">🗺️</button>
+<div id="minimap">
+  <div style="font-size:0.72rem; color:var(--gray); margin-bottom:6px; font-weight:700;">Progreso</div>
+  <div class="dots" id="minimapDots"></div>
+</div>
+
+
+<script>
+/* ═══════════════ TOGGLES ═══════════════ */
+function toggleContent(id, btn){
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+  const isOpen = el.classList.contains('open');
+  const isExplain = btn.classList.contains('explain');
+  const icon = isExplain ? '🧠' : '⚙️';
+  const label = isExplain ? 'explicación' : 'solución paso a paso';
+  btn.textContent = isOpen ? (icon + ' Ocultar ' + label + ' ▾') : (icon + ' Ver ' + label + ' ▸');
+  btn.classList.toggle('active', isOpen);
+}
+
+/* ═══════════════ MODOS DE TIEMPO ═══════════════ */
+function setMode(mode){
+  document.querySelectorAll('.mode-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelector('.mode-btn[data-mode="'+mode+'"]').classList.add('active');
+
+  document.querySelectorAll('.problem[data-diff]').forEach(function(card){
+    const diff = parseInt(card.dataset.diff);
+    let show = true;
+    if(mode==='crisis') show = diff>=3;
+    else if(mode==='urgente') show = diff>=2;
+    else show = true;
+    card.classList.toggle('mode-hide', !show);
+  });
+
+  const order = {crisis:0, urgente:1, corto:2, normal:3};
+  document.querySelectorAll('.extra-content[data-min-mode]').forEach(function(box){
+    const minMode = box.dataset.minMode;
+    box.classList.toggle('mode-hide', order[mode] < order[minMode]);
+  });
+
+  rebuildMinimap();
+}
+
+/* ═══════════════ SCROLL SPY (Capa 1 y 2) ═══════════════ */
+const sections = document.querySelectorAll('h2[id]');
+const navLinks = document.querySelectorAll('.topnav a, .toc-col a');
+const spyObserver = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      const id = entry.target.getAttribute('id');
+      navLinks.forEach(function(link){
+        const match = link.getAttribute('href') === '#'+id;
+        if(link.closest('.topnav')) link.classList.toggle('active-link', match);
+        if(link.closest('.toc-col')) link.classList.toggle('toc-active', match);
+      });
+    }
+  });
+}, {rootMargin:'-100px 0px -70% 0px'});
+sections.forEach(function(s){ spyObserver.observe(s); });
+
+/* ═══════════════ MINIMAPA (Capa 3) ═══════════════ */
+function toggleMinimap(){
+  document.getElementById('minimap').classList.toggle('visible');
+}
+function rebuildMinimap(){
+  const dotsContainer = document.getElementById('minimapDots');
+  dotsContainer.innerHTML = '';
+  const visibleProblems = Array.from(document.querySelectorAll('.problem[data-diff]')).filter(function(p){ return !p.classList.contains('mode-hide'); });
+  visibleProblems.forEach(function(p){
+    const dot = document.createElement('div');
+    dot.className = 'mm-dot';
+    dot.title = p.id;
+    dot.onclick = function(){ p.scrollIntoView({behavior:'smooth', block:'center'}); };
+    dot.dataset.target = p.id;
+    dotsContainer.appendChild(dot);
+  });
+  attachMinimapObserver();
+}
+let mmObserver;
+function attachMinimapObserver(){
+  if(mmObserver) mmObserver.disconnect();
+  mmObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        const dot = document.querySelector('.mm-dot[data-target="'+entry.target.id+'"]');
+        if(dot) dot.classList.add('visited');
+      }
+    });
+  }, {threshold:0.4});
+  document.querySelectorAll('.problem[data-diff]').forEach(function(p){
+    if(!p.classList.contains('mode-hide')) mmObserver.observe(p);
+  });
+}
+rebuildMinimap();
+window.addEventListener('scroll', function(){
+  const mm = document.getElementById('minimap-toggle');
+  if(mm) mm.style.display = window.innerWidth>=900 ? 'block':'none';
+});
+
+/* ═══════════════ RDKIT — RENDERIZADO DE MOLÉCULAS ═══════════════ */
+function initRDKitRender(){
+  if(typeof window.initRDKitModule !== 'function'){
+    document.querySelectorAll('.molbox').forEach(function(box){
+      box.innerHTML = '<span class="mol-loading">⚠️ RDKit no cargó (revisa tu conexión a internet).</span>';
+    });
+    return;
+  }
+  window.initRDKitModule().then(function(RDKit){
+    document.querySelectorAll('.molbox[data-smiles]').forEach(function(box){
+      const smi = box.getAttribute('data-smiles');
+      try{
+        const mol = RDKit.get_mol(smi);
+        // Renderizado monocromatico deliberado: todos los atomos en negro (paleta indexada
+        // por numero atomico 0-118), para que el estudiante identifique el grupo funcional
+        // por estructura/patron de enlaces, no por el color por defecto (N azul, O rojo, S amarillo, Cl verde).
+        const atomColourPalette = {};
+        for (let z = 0; z <= 118; z++) { atomColourPalette[z] = [0.06, 0.06, 0.06]; }
+        const drawDetails = { atomColourPalette: atomColourPalette, bondLineWidth: 2 };
+        const svg = mol.get_svg_with_highlights(JSON.stringify(drawDetails));
+        box.innerHTML = svg;
+        mol.delete();
+      }catch(e){
+        box.innerHTML = '<span class="mol-loading">Error al renderizar: '+smi+'</span>';
+      }
+    });
+  }).catch(function(){
+    document.querySelectorAll('.molbox').forEach(function(box){
+      box.innerHTML = '<span class="mol-loading">⚠️ Error cargando el motor RDKit</span>';
+    });
+  });
+}
+document.querySelectorAll('.molbox').forEach(function(box){
+  box.innerHTML = '<span class="mol-loading">Cargando estructura…</span>';
+});
+if(document.readyState==='complete'){ initRDKitRender(); } else { window.addEventListener('load', initRDKitRender); }
+</script>
+
+
+</body>
+</html>
