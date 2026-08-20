@@ -1472,7 +1472,13 @@ function initRDKitRender(){
       const smi = box.getAttribute('data-smiles');
       try{
         const mol = RDKit.get_mol(smi);
-        const svg = mol.get_svg_with_highlights(JSON.stringify({}));
+        // Renderizado monocromatico deliberado: todos los atomos en negro (paleta indexada
+        // por numero atomico 0-118), para que el estudiante identifique el grupo funcional
+        // por estructura/patron de enlaces, no por el color por defecto (N azul, O rojo, S amarillo, Cl verde).
+        const atomColourPalette = {};
+        for (let z = 0; z <= 118; z++) { atomColourPalette[z] = [0.06, 0.06, 0.06]; }
+        const drawDetails = { atomColourPalette: atomColourPalette, bondLineWidth: 2 };
+        const svg = mol.get_svg_with_highlights(JSON.stringify(drawDetails));
         box.innerHTML = svg;
         mol.delete();
       }catch(e){
